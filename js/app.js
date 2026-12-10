@@ -378,7 +378,7 @@
       const dr = W.dress[ev.id]; if (!dr) return;
       const a = el("a", "g-card"); a.href = "#ev-" + ev.id; a.dataset.go = ""; a.dataset.reveal = "up";
       const ic = el("span", "g-card__ic"); ic.append(useSvg("ic-" + ev.icon));
-      a.append(ic,el("b", null, ev.gu.name), el("small", null, dr[lang].theme), el("small", null, `${day[lang].day} ${day[lang].month} · ${ev[lang].time}`));
+      a.append(ic,el("b", null, ev.gu.name), el("small", null, `${day[lang].day} ${day[lang].month} · ${ev[lang].time}`));
       row.append(a);
     }));
   }
