@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Harsh ❤ Jhanvi · Shubh Vivah · 4 March 2027</title>
+  <meta name="description" content="Harsh weds Jhanvi: Thursday, 4 March 2027. Wedding celebrations in Ahmedabad and Dhoraji. ચિ. હર્ષ ના શુભ લગ્ન ચિ. જાન્હવી.">
+  <meta name="theme-color" content="#14060a">
+  <!-- Social preview (WhatsApp / Facebook). After hosting, add a couple photo as the preview image:
+       <meta property="og:image" content="https://YOUR-SITE/media/photos/hero-1.jpg"> -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Harsh ❤ Jhanvi · Wedding Invitation">
+  <meta property="og:description" content="Together Forever: A Celebration of Love · Thursday, 4 March 2027">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://images.unsplash.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Italiana&family=Pinyon+Script&family=Jost:wght@300;400;500&family=Rasa:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Hind+Vadodara:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="is-locked">
+
+<!-- ================================================================
+     OPENING: dust of gold → names write themselves → wax seal
+     ================================================================ -->
+<div class="intro" id="intro">
+  <canvas class="intro__dust" id="dust" aria-hidden="true"></canvas>
+  <div class="intro__glow" aria-hidden="true"></div>
+  <div class="lang-pill intro__lang" role="group" aria-label="Language">
+    <button type="button" data-lang="gu">ગુજરાતી</button><button type="button" data-lang="en">English</button>
+  </div>
+  <div class="intro__stage">
+    <p class="intro__inv" data-i18n="invocations.1"></p>
+    <p class="intro__lead" data-i18n="openLead"></p>
+    <svg class="intro__names" id="introNames" viewBox="0 0 1000 300" aria-hidden="true">
+      <defs>
+        <linearGradient id="gFoil" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#c9708a"/><stop offset=".35" stop-color="#b8893b"/><stop offset=".6" stop-color="#9c4a66"/><stop offset="1" stop-color="#c9a35c"/>
+        </linearGradient>
+      </defs>
+      <text id="introG" x="500" y="128" text-anchor="middle"></text>
+      <text id="introW" x="500" y="186" text-anchor="middle" class="weds"></text>
+      <text id="introB" x="500" y="282" text-anchor="middle"></text>
+    </svg>
+    <h1 class="sr-only"><span data-i18n="groom"></span> &amp; <span data-i18n="bride"></span></h1>
+    <p class="intro__date" data-i18n="dateLong"></p>
+    <div class="intro__guest" id="introGuest" hidden></div>
+    <button type="button" class="seal" id="seal" aria-describedby="sealHint">
+      <span class="seal__wax"><span class="seal__mono">H<i>❤</i>J</span></span>
+      <span class="seal__ring" aria-hidden="true"></span>
+      <span class="sr-only" data-i18n="enter"></span>
+    </button>
+    <p class="intro__hint" id="sealHint" data-i18n="sealHint"></p>
+  </div>
+</div>
+
+<!-- page-transition curtain -->
+<div class="curtain" id="curtain" aria-hidden="true"><span></span><span></span><span></span></div>
+<div class="grain" aria-hidden="true"></div>
+<div class="cursor" id="cursor" aria-hidden="true"></div>
+
+<!-- ================================================================ NAV -->
+<header class="nav" id="nav">
+  <a href="#top" class="nav__mono" data-go aria-label="Home">H<i>❤</i>J</a>
+  <div class="nav__progress" aria-hidden="true"><span id="navProg"></span></div>
+  <div class="nav__tools">
+    <div class="lang-pill" role="group" aria-label="Language">
+      <button type="button" data-lang="gu">ગુ</button><button type="button" data-lang="en">EN</button>
+    </div>
+    <button type="button" class="ibtn" id="musicBtn" hidden aria-pressed="false">
+      <span class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    </button>
+    <button type="button" class="ibtn menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false"><span></span><span></span></button>
+  </div>
+</header>
+
+<!-- full-screen menu -->
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu__photo" id="menuPhoto" aria-hidden="true"></div>
+  <nav class="menu__links">
+    <a href="#invite" data-go><small>01</small><span data-i18n="nav.invite"></span></a>
+    <a href="#story" data-go><small>02</small><span data-i18n="storyTitle2"></span></a>
+    <a href="#celebrations" data-go><small>03</small><span data-i18n="nav.events"></span></a>
+    <a href="#journey" data-go><small>04</small><span data-i18n="nav.venues"></span></a>
+    <a href="#blessings" data-go><small>05</small><span data-i18n="nav.family"></span></a>
+    <a href="#rsvp" data-go><small>06</small><span data-i18n="nav.rsvp"></span></a>
+  </nav>
+  <p class="menu__foot"><span data-i18n="dateLong"></span> · <span data-i18n="tithi"></span></p>
+</div>
+
+<main class="site" id="top">
+
+  <!-- ============================================================ HERO -->
+  <section class="hero" id="hero">
+    <div class="hero__petals" id="heroPetals" aria-hidden="true"></div>
+    <div class="hero__frame" aria-hidden="true">
+      <div class="hero__arch"><div class="hero__slides" id="heroSlides"></div></div>
+      <div class="hero__bars" id="heroBars"></div>
+    </div>
+    <div class="hero__content">
+      <p class="hero__inv" id="heroInv"></p>
+      <p class="kicker" data-i18n="heroKicker"></p>
+      <h2 class="hero__names">
+        <span class="hn hn--g" id="hnG"></span>
+        <span class="hn__amp">&amp;</span>
+        <span class="hn hn--b" id="hnB"></span>
+      </h2>
+      <p class="hero__tag" data-i18n="tagline"></p>
+      <div class="hero__date">
+        <span class="hd__num" id="heroDate">04 · 03 · 2027</span>
+        <span class="hd__sub"><span data-i18n="dateLong"></span> · <span data-i18n="tithi"></span></span>
+      </div>
+      <div class="flip" id="countdown" aria-live="off">
+        <div class="flip__unit"><div class="flip__card" id="cdD">000</div><span data-i18n="units.d"></span></div>
+        <div class="flip__unit"><div class="flip__card" id="cdH">00</div><span data-i18n="units.h"></span></div>
+        <div class="flip__unit"><div class="flip__card" id="cdM">00</div><span data-i18n="units.m"></span></div>
+        <div class="flip__unit"><div class="flip__card" id="cdS">00</div><span data-i18n="units.s"></span></div>
+      </div>
+      <p class="flip__done" id="cdDone" hidden data-i18n="married"></p>
+    </div>
+    <a href="#invite" class="hero__scroll" data-go aria-label="Scroll"><span></span></a>
+  </section>
+
+  <!-- ============================================================ INVITATION -->
+  <section class="invite" id="invite">
+    <div class="invite__photo">
+      <div class="arch-frame" data-reveal="mask">
+        <img class="parallax" data-speed="0.12" id="letterImg" alt="Harsh & Jhanvi">
+      </div>
+      <svg class="invite__toran" viewBox="0 0 300 60" aria-hidden="true"><use href="#toran"/></svg>
+    </div>
+    <article class="invite__card">
+      <p class="invite__shri" data-i18n="letterTitle"></p>
+      <p class="invite__shloka" data-i18n="shloka"></p>
+      <span class="invite__badge" id="inviteBadge" hidden></span>
+      <h3 class="invite__greet" id="greeting" data-split></h3>
+      <p class="invite__personal" id="personalLine" hidden></p>
+      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 120 20"><use href="#flourish"/></svg></div>
+      <p class="invite__p" data-i18n="letter.0" data-reveal="up"></p>
+      <p class="invite__p" data-i18n="letter.1" data-reveal="up"></p>
+      <div class="invite__couple" data-reveal="up">
+        <span class="script" data-i18n="groomFull"></span>
+        <span class="invite__weds" data-i18n="naShubhLagna"></span>
+        <span class="script" data-i18n="brideFull"></span>
+      </div>
+      <p class="invite__p" data-i18n="letter.2" data-reveal="up"></p>
+      <p class="invite__p" data-i18n="letter.3" data-reveal="up"></p>
+      <p class="invite__p invite__p--em" data-i18n="letter.4" data-reveal="up"></p>
+      <p class="invite__closing" id="closingLine" hidden></p>
+      <p class="invite__sign"><span data-i18n="nimantrak"></span> · <span id="hostSign"></span></p>
+    </article>
+  </section>
+
+  <!-- ============================================================ STORY REEL (pinned horizontal scroll) -->
+  <section class="reel" id="story">
+    <div class="reel__sticky">
+      <div class="reel__ghost" aria-hidden="true">Harsh ❤ Jhanvi · Harsh ❤ Jhanvi</div>
+      <header class="reel__head">
+        <p class="kicker" data-i18n="storyKicker"></p>
+        <h2 class="display" data-i18n="storyTitle2"></h2>
+      </header>
+      <div class="reel__track" id="reelTrack"></div>
+      <div class="reel__bar" aria-hidden="true"><span id="reelProg"></span></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ SAVE THE DATE -->
+  <section class="savedate" id="savedate">
+    <div class="savedate__bg parallax" data-speed="-0.15" id="saveBg" aria-hidden="true"></div>
+    <div class="savedate__inner">
+      <p class="kicker kicker--light" data-i18n="saveDate"></p>
+      <div class="savedate__big" id="saveBig" aria-label="04.03.2027">
+        <span>04</span><i>·</i><span>03</span><i>·</i><span>27</span>
+      </div>
+      <p class="savedate__sub"><span data-i18n="dateLong"></span> · <span data-i18n="tithi"></span></p>
+    </div>
+  </section>
+
+  <!-- ============================================================ CELEBRATIONS -->
+  <section class="celebrations" id="celebrations">
+    <header class="celeb__head">
+      <p class="kicker" data-i18n="celebKicker"></p>
+      <h2 class="display display--xl">॥ <span data-i18n="eventsTitle"></span> ॥</h2>
+      <div class="ornament" aria-hidden="true"><svg viewBox="0 0 120 20"><use href="#flourish"/></svg></div>
+    </header>
+
+    <!-- interactive timeline rail -->
+    <nav class="rail" id="rail" aria-label="Timeline"></nav>
+
+    <div id="chapters"></div>
+
+    <div class="celeb__foot">
+      <button type="button" class="btn btn--ghost" id="icsAll">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+        <span data-i18n="allCal"></span>
+      </button>
+    </div>
+  </section>
+
+  <!-- ============================================================ DRESS CODE AT A GLANCE -->
+  <section class="glance" id="glance">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="glanceSub"></p>
+      <h2 class="display" data-i18n="glanceTitle"></h2>
+    </header>
+    <div class="glance__row" id="glanceRow"></div>
+  </section>
+
+  <!-- ============================================================ JOURNEY & VENUES -->
+  <section class="journey" id="journey">
+    <header class="sec-head sec-head--light">
+      <p class="kicker kicker--light" data-i18n="journeyKicker"></p>
+      <h2 class="display" data-i18n="journeyTitle"></h2>
+    </header>
+    <div class="route" id="route">
+      <div class="route__city"><b data-i18n="cityA"></b><small>2–3 · 03 · 2027</small></div>
+      <svg class="route__path" viewBox="0 0 600 120" aria-hidden="true">
+        <path id="routePath" d="M10 90 C 150 -10, 300 150, 440 40 S 560 60, 590 60" />
+        <path class="route__draw" d="M10 90 C 150 -10, 300 150, 440 40 S 560 60, 590 60" />
+        <g class="route__rider" id="routeRider"><circle r="9"/><circle r="17" class="halo"/></g>
+      </svg>
+      <div class="route__city"><b data-i18n="cityB"></b><small>4 · 03 · 2027</small></div>
+    </div>
+    <p class="route__note" data-i18n="journeyNote"></p>
+    <div class="tickets" id="tickets"></div>
+  </section>
+
+  <!-- ============================================================ GALLERY -->
+  <section class="moments" id="moments">
+    <header class="sec-head">
+      <p class="kicker" data-i18n="gallerySub"></p>
+      <h2 class="display script-display" data-i18n="momentsTitle"></h2>
+    </header>
+    <div class="mosaic" id="mosaic"></div>
+    <div class="videos" id="videos" hidden>
+      <h3 class="display display--sm" data-i18n="videoTitle"></h3>
+      <div class="videos__grid" id="videoGrid"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ STORY (text, optional) -->
+  <section class="story-text" id="storyText" hidden>
+    <header class="sec-head"><h2 class="display" data-i18n="storyTitle"></h2></header>
+    <div class="story-text__list" id="storyList"></div>
+  </section>
+
+  <!-- ============================================================ FAMILY -->
+  <section class="blessings" id="blessings">
+    <div class="blessings__mandala" aria-hidden="true"><svg viewBox="0 0 200 200"><use href="#mandala"/></svg></div>
+    <header class="sec-head">
+      <p class="kicker" data-i18n="familySub"></p>
+      <h2 class="display" data-i18n="blessingsTitle"></h2>
+    </header>
+    <div class="hosts" id="hosts"></div>
+    <div class="tabs" id="famTabs" role="tablist"></div>
+    <div class="tabpanels" id="famPanels"></div>
+    <figure class="kalrav" id="kalrav"></figure>
+  </section>
+
+  <!-- ============================================================ RSVP -->
+  <section class="rsvp-sec" id="rsvp">
+    <header class="sec-head sec-head--light">
+      <p class="kicker kicker--light" data-i18n="rsvpSub"></p>
+      <h2 class="display script-display" data-i18n="rsvpTitle"></h2>
+    </header>
+    <div class="envelope" id="envelope">
+      <div class="envelope__back" aria-hidden="true"></div>
+      <form class="envelope__card" id="rsvpForm" novalidate>
+        <div class="choices" role="radiogroup">
+          <label class="choice"><input type="radio" name="ans" value="yes"><span class="choice__ic">✓</span><span data-i18n="rsvpYes"></span></label>
+          <label class="choice"><input type="radio" name="ans" value="family"><span class="choice__ic">❤</span><span data-i18n="rsvpFamily"></span></label>
+          <label class="choice"><input type="radio" name="ans" value="no"><span class="choice__ic">✕</span><span data-i18n="rsvpNo"></span></label>
+        </div>
+        <div class="frow">
+          <label class="field"><input type="text" name="name" id="rsvpName" maxlength="80" autocomplete="name" placeholder=" "><span data-i18n="rsvpName"></span></label>
+          <label class="field field--sm" id="countField"><input type="number" name="count" id="rsvpCount" min="1" max="30" value="1" inputmode="numeric" placeholder=" "><span data-i18n="rsvpCount"></span></label>
+        </div>
+        <label class="field"><textarea name="wish" rows="3" maxlength="500" placeholder=" "></textarea><span data-i18n="rsvpWish"></span></label>
+        <p class="rsvp__error" id="rsvpError" role="alert"></p>
+        <button type="submit" class="btn btn--gold btn--lg magnetic">
+          <svg viewBox="0 0 24 24" class="wa"><path d="M20.5 3.5A11 11 0 0 0 3.2 17.3L2 22l4.8-1.2A11 11 0 1 0 20.5 3.5Zm-8.5 17a9 9 0 0 1-4.6-1.3l-.3-.2-2.9.7.8-2.8-.2-.3A9 9 0 1 1 12 20.5Zm5-6.7c-.3-.1-1.6-.8-1.9-.9-.3-.1-.4-.1-.6.1l-.9 1.1c-.2.2-.3.2-.6.1a7.4 7.4 0 0 1-3.7-3.2c-.3-.5.3-.5.8-1.6.1-.2 0-.3 0-.5l-.9-2c-.2-.6-.5-.5-.6-.5h-.5a1 1 0 0 0-.8.4 3.2 3.2 0 0 0-1 2.4 5.6 5.6 0 0 0 1.2 3 12.8 12.8 0 0 0 4.9 4.3c1.8.8 2.5.8 3.4.7a2.9 2.9 0 0 0 1.9-1.3 2.4 2.4 0 0 0 .2-1.3c-.1-.2-.2-.2-.5-.4Z"/></svg>
+          <span data-i18n="rsvpSend"></span>
+        </button>
+      </form>
+      <div class="envelope__front" aria-hidden="true"><span class="envelope__seal">H<i>❤</i>J</span></div>
+      <div class="envelope__flap" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- ============================================================ CLOSING -->
+  <section class="closing" id="closing">
+    <div class="closing__bg parallax" data-speed="-0.12" id="closingBg" aria-hidden="true"></div>
+    <div class="closing__inner">
+      <svg class="closing__toran" viewBox="0 0 300 60" aria-hidden="true"><use href="#toran"/></svg>
+      <h2 class="display display--light" data-i18n="closingTitle"></h2>
+      <p class="closing__sub" data-i18n="closingSub"></p>
+      <p class="closing__names"><span class="script" data-i18n="groom"></span><i>&amp;</i><span class="script" data-i18n="bride"></span></p>
+      <div class="share">
+        <button type="button" class="btn btn--wa magnetic" id="shareWa"><span data-i18n="shareWA"></span></button>
+        <button type="button" class="btn btn--ghost magnetic" id="copyLink"><span data-i18n="copyLink"></span></button>
+        <a class="btn btn--ghost magnetic" href="assets/harsh-weds-jhanvi-card.pdf" download><span data-i18n="downloadCard"></span></a>
+        <button type="button" class="btn btn--ghost magnetic" id="printBtn"><span data-i18n="printInvite"></span></button>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="footer__cols" id="footerCols"></div>
+    <p class="footer__bless" data-i18n="footerBless"></p>
+    <p class="footer__credit" id="photoCredit"></p>
+  </footer>
+</main>
+
+<!-- Lightbox -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true">
+  <div class="lightbox__stage"><img id="lbImg" alt=""><img id="lbImg2" alt="" aria-hidden="true"></div>
+  <button type="button" class="lightbox__close" id="lbClose" data-i18n-aria="close">✕</button>
+  <button type="button" class="lightbox__nav prev" id="lbPrev" data-i18n-aria="prev">‹</button>
+  <button type="button" class="lightbox__nav next" id="lbNext" data-i18n-aria="next">›</button>
+  <div class="lightbox__strip" id="lbStrip"></div>
+  <p class="lightbox__count" id="lbCount"></p>
+</div>
+
+<div class="toast" id="toast" role="status"></div>
+<audio id="bgMusic" loop preload="none"></audio>
+
+<!-- ============================================================ SVG LIBRARY -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="petal" viewBox="0 0 40 40"><path d="M20 2c7 8 10 15 0 36C10 17 13 10 20 2Z"/></symbol>
+    <symbol id="leaf" viewBox="0 0 30 60"><path d="M15 0C27 14 29 36 15 60C1 36 3 14 15 0Z"/><path d="M15 4V58" stroke="rgba(0,0,0,.25)" stroke-width="1" fill="none"/></symbol>
+    <symbol id="note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+    <symbol id="mandala" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="1">
+        <circle cx="100" cy="100" r="96" stroke-dasharray="2 4"/><circle cx="100" cy="100" r="88"/><circle cx="100" cy="100" r="40"/><circle cx="100" cy="100" r="22"/>
+        <g id="mP"><path d="M100 12c10 18 10 30 0 48c-10-18-10-30 0-48Z"/><path d="M100 60c6 8 6 14 0 22c-6-8-6-14 0-22Z"/></g>
+        <use href="#mP" transform="rotate(30 100 100)"/><use href="#mP" transform="rotate(60 100 100)"/><use href="#mP" transform="rotate(90 100 100)"/>
+        <use href="#mP" transform="rotate(120 100 100)"/><use href="#mP" transform="rotate(150 100 100)"/><use href="#mP" transform="rotate(180 100 100)"/>
+        <use href="#mP" transform="rotate(210 100 100)"/><use href="#mP" transform="rotate(240 100 100)"/><use href="#mP" transform="rotate(270 100 100)"/>
+        <use href="#mP" transform="rotate(300 100 100)"/><use href="#mP" transform="rotate(330 100 100)"/>
+        <path d="M100 82l4 14 14 4-14 4-4 14-4-14-14-4 14-4Z" fill="currentColor" stroke="none"/>
+      </g>
+    </symbol>
+    <symbol id="mirror" viewBox="0 0 200 200">
+      <g fill="none" stroke="currentColor" stroke-width="1.4">
+        <circle cx="100" cy="100" r="90"/><circle cx="100" cy="100" r="64" stroke-dasharray="3 5"/>
+        <g id="mM"><path d="M100 10 L112 40 L100 70 L88 40Z"/><circle cx="100" cy="40" r="5" fill="currentColor" fill-opacity=".5"/></g>
+        <use href="#mM" transform="rotate(45 100 100)"/><use href="#mM" transform="rotate(90 100 100)"/><use href="#mM" transform="rotate(135 100 100)"/>
+        <use href="#mM" transform="rotate(180 100 100)"/><use href="#mM" transform="rotate(225 100 100)"/><use href="#mM" transform="rotate(270 100 100)"/><use href="#mM" transform="rotate(315 100 100)"/>
+        <circle cx="100" cy="100" r="18" fill="currentColor" fill-opacity=".35"/>
+      </g>
+    </symbol>
+    <symbol id="toran" viewBox="0 0 300 60">
+      <g fill="none" stroke="currentColor" stroke-width="1.4"><path d="M5 8h290"/><path d="M5 8q24 26 48 0q24 26 48 0q24 26 48 0q24 26 48 0q24 26 48 0q24 26 48 0"/></g>
+      <g fill="currentColor">
+        <path d="M29 22c5 8 5 16 0 26c-5-10-5-18 0-26Z"/><path d="M77 22c5 8 5 16 0 26c-5-10-5-18 0-26Z"/><path d="M125 22c5 8 5 16 0 26c-5-10-5-18 0-26Z"/>
+        <path d="M173 22c5 8 5 16 0 26c-5-10-5-18 0-26Z"/><path d="M221 22c5 8 5 16 0 26c-5-10-5-18 0-26Z"/><path d="M269 22c5 8 5 16 0 26c-5-10-5-18 0-26Z"/>
+        <circle cx="5" cy="8" r="3"/><circle cx="53" cy="8" r="3"/><circle cx="101" cy="8" r="3"/><circle cx="149" cy="8" r="3"/><circle cx="197" cy="8" r="3"/><circle cx="245" cy="8" r="3"/><circle cx="295" cy="8" r="3"/>
+      </g>
+    </symbol>
+    <symbol id="flourish" viewBox="0 0 120 20">
+      <g fill="none" stroke="currentColor" stroke-width="1.2"><path d="M2 10h40M78 10h40"/><path d="M60 3c6 0 10 4 10 7s-4 7-10 7-10-4-10-7 4-7 10-7Z"/><path d="M42 10c4-6 10-6 14 0M64 10c4-6 10-6 14 0"/></g>
+      <circle cx="60" cy="10" r="2.4" fill="currentColor"/>
+    </symbol>
+    <symbol id="ic-songs" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2"><ellipse cx="32" cy="36" rx="20" ry="10"/><path d="M12 36v8c0 5.5 9 10 20 10s20-4.5 20-10v-8"/><path d="M16 42l4 8M24 45l2 8M40 45l-2 8M48 42l-4 8"/><path d="M44 10c0 6-4 6-4 12M50 6c0 8-6 8-6 16"/></g></symbol>
+    <symbol id="ic-dandiya" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M14 54L44 10M50 54L20 10"/><path d="M40 16l6 4M18 16l-6 4" stroke-width="4"/></g></symbol>
+    <symbol id="ic-mandap" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M8 24L32 8l24 16"/><path d="M12 24h40"/><path d="M14 24v32M50 24v32M24 24v32M40 24v32"/><path d="M8 56h48"/><path d="M14 30q9 8 18 0q9 8 18 0"/></g></symbol>
+    <symbol id="ic-mameru" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2"><path d="M20 22h24l4 34H16Z"/><path d="M24 22c0-6 3-10 8-10s8 4 8 10"/><path d="M18 34h28M17 44h30"/><circle cx="32" cy="39" r="3"/></g></symbol>
+    <symbol id="ic-bhojan" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2"><circle cx="32" cy="36" r="22"/><circle cx="32" cy="36" r="15"/><circle cx="26" cy="31" r="4"/><circle cx="38" cy="31" r="4"/><circle cx="32" cy="42" r="4"/></g></symbol>
+    <symbol id="ic-jaan" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M14 52l4-16c-4-2-6-8-2-12l8-6 6-8 4 6-2 4 8 4c6 3 10 8 10 14l2 14"/><path d="M26 36l-2 16M44 38l2 14M34 40h10"/></g></symbol>
+    <symbol id="ic-hastmelap" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 36l12-10 10 2 8-4c3-1 5 2 3 4l-8 6"/><path d="M60 36L48 26l-8 2"/><path d="M16 26l-2 14 12 10c2 2 5 2 7 0l15-12c2-2 0-5-2-4l-8 5"/><circle cx="46" cy="16" r="5"/></g></symbol>
+  </defs>
+</svg>
+
+<script src="js/content.js"></script>
+<script src="js/media.js"></script>
+<script src="js/invite-codec.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

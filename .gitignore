@@ -1,0 +1,10 @@
+# OS / editor files
+Thumbs.db
+.DS_Store
+desktop.ini
+.vscode/
+
+# never commit secrets (database connection strings go on the server only)
+.env
+.env.*
+*.local.json
