@@ -22,6 +22,8 @@
   const num = n => lang === "gu" ? String(n).replace(/\d/g, d => GU[d]) : String(n);
   const fill = s => s.replace("{name}", guest ? guest.name : "");
   const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII"];
+  // The "સૂચિત પોશાક" (suggested outfit) block under each function is hidden. Set to true to show it again.
+  const SHOW_DRESS = false;
 
   /* ---------- images ---------- */
   const isUnsplash = u => /images\.unsplash\.com/.test(u || "");
@@ -342,7 +344,7 @@
         text.append(lab, h, md, meta, desc, act);
         grid.append(media, text);
 
-        if (dr) {
+        if (dr && SHOW_DRESS) {
           const dress = el("div", "dress"); dress.dataset.reveal = "up";
           const head = el("div", "dress__head");
           head.append(el("h4", null, t("dressTitle")), el("p", "dress__theme", dr[lang].theme));
