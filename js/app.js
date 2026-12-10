@@ -321,7 +321,6 @@
         const media = el("div", "chapter__media");
         // no photo per function: an illustrated emblem in the function's own colours
         const em = el("div", "emblem"); em.dataset.reveal = "zoom";
-        if (dr) em.style.setProperty("--ring", `conic-gradient(${dr.palette.map((p, k) => `${p[0]} ${k / dr.palette.length * 100}% ${(k + 1) / dr.palette.length * 100}%`).join(",")})`);
         const core = el("div", "emblem__core");
         core.append(useSvg("ic-" + ev.icon), el("span", "emblem__time", ev[lang].time));
         em.append(el("div", "emblem__ring"), el("div", "emblem__dash"), core);
@@ -347,13 +346,10 @@
           const dress = el("div", "dress"); dress.dataset.reveal = "up";
           const head = el("div", "dress__head");
           head.append(el("h4", null, t("dressTitle")), el("p", "dress__theme", dr[lang].theme));
-          const sw = el("div", "swatches"); sw.setAttribute("aria-label", t("paletteTitle"));
-          dr.palette.forEach(([hex, gu, enN]) => { const s = el("span", "swatch"); s.style.setProperty("--c", hex); s.dataset.name = lang === "gu" ? gu : enN; s.tabIndex = 0; s.setAttribute("role", "img"); s.setAttribute("aria-label", lang === "gu" ? gu : enN); sw.append(s); });
-          head.append(sw, el("p", "palette-names", dr.palette.map(p => lang === "gu" ? p[1] : p[2]).join(" · ")));
           const looks = el("div", "looks");
           ["men", "women", "kids"].forEach(k => {
             const f = el("figure", "look");
-            const band = el("div", "look__band"); dr.palette.forEach(p => { const i = el("i"); i.style.background = p[0]; band.append(i); });
+            const band = el("div", "look__band");
             const ic = el("span", "look__ic"); ic.innerHTML = LOOK_IC[k];
             const cap = el("figcaption"); cap.append(el("b", null, t(k)), document.createTextNode(dr[lang][k]));
             f.append(band, ic, cap); looks.append(f);
@@ -381,8 +377,8 @@
     W.days.forEach(day => day.events.forEach(ev => {
       const dr = W.dress[ev.id]; if (!dr) return;
       const a = el("a", "g-card"); a.href = "#ev-" + ev.id; a.dataset.go = ""; a.dataset.reveal = "up";
-      const bands = el("div", "g-card__bands"); dr.palette.forEach(p => { const i = el("i"); i.style.background = p[0]; bands.append(i); });
-      a.append(bands, el("b", null, ev.gu.name), el("small", null, dr[lang].theme), el("small", null, `${day[lang].day} ${day[lang].month} · ${ev[lang].time}`));
+      const ic = el("span", "g-card__ic"); ic.append(useSvg("ic-" + ev.icon));
+      a.append(ic,el("b", null, ev.gu.name), el("small", null, dr[lang].theme), el("small", null, `${day[lang].day} ${day[lang].month} · ${ev[lang].time}`));
       row.append(a);
     }));
   }
