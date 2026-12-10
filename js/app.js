@@ -177,14 +177,57 @@
     (M.story || []).forEach((u, i) => {
       const f = el("figure", "frame"); const box = el("div", "frame__img"); box.append(img(u, { w: 800, sizes: "(max-width:700px) 70vw, 30vw", alt: "" }));
       const cap = el("figcaption"); cap.append(el("b", null, String(i + 1).padStart(2, "0")), document.createTextNode((t("storyCaps") || [])[i] || ""));
-      f.append(box, cap); f.addEventListener("click", () => openLbSrc(u)); tr.append(f);
+      f.append(box, cap); f.addEventListener("click", () => { if (!reelDragged) openLbSrc(u); }); tr.append(f);
     });
-    sizeReel();
+    initReel(); sizeReel();
+  }
+  // The reel is a normal horizontal slider: page scroll moves the page,
+  // photos move only by swipe (touch), mouse drag, trackpad sideways scroll or the arrows.
+  let reelReady = false, reelDragged = false;
+  function initReel() {
+    if (reelReady) return; reelReady = true;
+    const tr = $("#reelTrack");
+    const step = () => { const f = tr.querySelector(".frame"); return f ? f.getBoundingClientRect().width + parseFloat(getComputedStyle(tr).columnGap || 0) : tr.clientWidth * .8; };
+    $("#reelPrev").addEventListener("click", () => tr.scrollBy({ left: -step(), behavior: "smooth" }));
+    $("#reelNext").addEventListener("click", () => tr.scrollBy({ left: step(), behavior: "smooth" }));
+    tr.addEventListener("keydown", e => {
+      if (e.key === "ArrowRight") { e.preventDefault(); tr.scrollBy({ left: step(), behavior: "smooth" }); }
+      if (e.key === "ArrowLeft") { e.preventDefault(); tr.scrollBy({ left: -step(), behavior: "smooth" }); }
+    });
+    tr.addEventListener("scroll", sizeReel, { passive: true });
+    // an up/down wheel always scrolls the PAGE, never the photos
+    tr.addEventListener("wheel", e => {
+      if (e.shiftKey || Math.abs(e.deltaX) >= Math.abs(e.deltaY)) return; // sideways trackpad swipe → photos
+      e.preventDefault();
+      const k = e.deltaMode === 1 ? 40 : e.deltaMode === 2 ? innerHeight : 1;
+      scrollBy({ top: e.deltaY * k, behavior: "instant" });
+    }, { passive: false });
+    // mouse drag (touch uses the browser's own swipe)
+    let down = false, sx = 0, sl = 0;
+    tr.addEventListener("pointerdown", e => {
+      if (e.pointerType !== "mouse" || e.button !== 0) return;
+      down = true; reelDragged = false; sx = e.clientX; sl = tr.scrollLeft;
+    });
+    addEventListener("pointermove", e => {
+      if (!down) return;
+      const dx = e.clientX - sx;
+      if (!reelDragged && Math.abs(dx) > 6) { reelDragged = true; tr.classList.add("is-dragging"); }
+      if (reelDragged) { e.preventDefault(); tr.scrollLeft = sl - dx; }
+    });
+    addEventListener("pointerup", () => {
+      if (!down) return; down = false; tr.classList.remove("is-dragging");
+      setTimeout(() => { reelDragged = false; }, 0);
+    });
+    tr.addEventListener("dragstart", e => e.preventDefault());
   }
   function sizeReel() {
-    const sec = $("#story"), tr = $("#reelTrack");
-    const extra = Math.max(0, tr.scrollWidth - innerWidth);
-    sec.style.height = `${innerHeight + extra}px`; sec.dataset.extra = extra;
+    const tr = $("#reelTrack"), max = tr.scrollWidth - tr.clientWidth;
+    const prog = max > 1 ? tr.scrollLeft / max : 1;
+    $("#reelProg").style.transform = `scaleX(${Math.max(.04, prog)})`;
+    if (!RM) $(".reel__ghost").style.transform = `translate3d(${-prog * 30}%, -50%, 0)`;
+    $("#reelPrev").disabled = tr.scrollLeft < 4;
+    $("#reelNext").disabled = tr.scrollLeft > max - 4;
+    $(".reel__ctrl").hidden = max <= 1;
   }
 
   /* =====================================================================
@@ -465,13 +508,6 @@
       const r = p.getBoundingClientRect(); if (r.bottom < -200 || r.top > vh + 200) return;
       const c = (r.top + r.height / 2 - vh / 2); p.style.transform = `translate3d(0, ${(-c * parseFloat(p.dataset.speed || .1)).toFixed(1)}px, 0)`;
     });
-
-    // story reel
-    const reel = $("#story"), rr = reel.getBoundingClientRect(), extra = +reel.dataset.extra || 0;
-    const prog = Math.min(1, Math.max(0, -rr.top / Math.max(1, rr.height - vh)));
-    $("#reelTrack").style.transform = `translate3d(${-prog * extra}px,0,0)`;
-    $(".reel__ghost").style.transform = `translate3d(${-prog * 40}%, -50%, 0)`;
-    $("#reelProg").style.transform = `scaleX(${prog})`;
 
     // save the date digits drift apart
     const sd = $("#savedate").getBoundingClientRect();

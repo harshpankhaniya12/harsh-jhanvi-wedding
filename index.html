@@ -152,7 +152,7 @@
     </article>
   </section>
 
-  <!-- ============================================================ STORY REEL (pinned horizontal scroll) -->
+  <!-- ============================================================ STORY REEL (swipe / drag slider) -->
   <section class="reel" id="story">
     <div class="reel__sticky">
       <div class="reel__ghost" aria-hidden="true">Harsh ❤ Jhanvi · Harsh ❤ Jhanvi</div>
@@ -160,8 +160,12 @@
         <p class="kicker" data-i18n="storyKicker"></p>
         <h2 class="display" data-i18n="storyTitle2"></h2>
       </header>
-      <div class="reel__track" id="reelTrack"></div>
-      <div class="reel__bar" aria-hidden="true"><span id="reelProg"></span></div>
+      <div class="reel__track" id="reelTrack" tabindex="0" aria-label="Pre-wedding photos"></div>
+      <div class="reel__ctrl">
+        <button class="reel__btn" id="reelPrev" type="button" aria-label="Previous photo">&#8592;</button>
+        <div class="reel__bar" aria-hidden="true"><span id="reelProg"></span></div>
+        <button class="reel__btn" id="reelNext" type="button" aria-label="Next photo">&#8594;</button>
+      </div>
     </div>
   </section>
 
