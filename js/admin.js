@@ -172,6 +172,68 @@
   }
   const waLink = r => r.digits && r.url ? `https://wa.me/91${r.digits}?text=${encodeURIComponent(waText(r))}` : "";
 
+  /* ---------- WhatsApp: sent status + "send to everyone" queue ----------
+     WhatsApp lets no website send by itself, so each guest is one tap of Send.
+     Sent status is kept only in this browser (localStorage), keyed by the
+     invitation token, never by the mobile number. */
+  const LS_SENT = "hj27-wa-sent", LS_APP = "hj27-wa-app";
+  let sent = {}; try { sent = JSON.parse(localStorage.getItem(LS_SENT) || "{}") || {}; } catch (e) { sent = {}; }
+  const skipped = new Set();
+  let lastOpened = null;
+  const sentKey = r => (r.url.split("?g=")[1] || r.url);
+  const isSent = r => !!(r.url && sent[sentKey(r)]);
+  function setSent(r, v) {
+    if (!r.url) return;
+    if (v) sent[sentKey(r)] = Date.now(); else delete sent[sentKey(r)];
+    try { localStorage.setItem(LS_SENT, JSON.stringify(sent)); } catch (e) {}
+  }
+  const useApp = () => $("#saApp").checked;
+  try { $("#saApp").checked = localStorage.getItem(LS_APP) === "1"; } catch (e) {}
+  $("#saApp").addEventListener("change", () => { try { localStorage.setItem(LS_APP, useApp() ? "1" : "0"); } catch (e) {} });
+  function openWhatsApp(r) {
+    if (useApp()) {   // WhatsApp desktop app, no browser tab
+      location.href = `whatsapp://send?phone=91${r.digits}&text=${encodeURIComponent(waText(r))}`;
+    } else {          // one reused tab/window, so tabs don't pile up
+      const w = window.open(waLink(r), "hj27-whatsapp");
+      if (!w) location.href = waLink(r);
+    }
+  }
+  const sendable = () => rows.filter(r => r.url && r.digits);
+  const nextGuest = () => sendable().find(r => !isSent(r) && !skipped.has(r));
+  function renderQueue() {
+    const list = sendable(), done = list.filter(isSent).length, total = list.length, cur = nextGuest();
+    $("#sendAll").hidden = !total;
+    if (!total) return;
+    $("#saCount").innerHTML = ""; $("#saCount").append(el("b", null, `${done} / ${total}`), el("span", null, "sent"));
+    $("#saBar").style.width = `${total ? (done / total) * 100 : 0}%`;
+    const now = $("#saNow"), go = $("#saGo"); now.textContent = "";
+    if (cur) {
+      now.append("Next: ", el("b", null, cur.name), ` · ${cur.mobile}${cur.relation ? " · " + cur.relation : ""} · ${LANG_LABEL[cur.lang]}`);
+      go.textContent = `Open WhatsApp for ${cur.name} →`; go.disabled = false; $("#saSkip").disabled = false;
+    } else {
+      const left = list.length - done;
+      now.append(el("b", null, left ? `Done for now. ${left} skipped guest${left > 1 ? "s" : ""} not sent yet.` : `🎉 All ${total} guests have been sent their invitation.`));
+      go.textContent = left ? "Go through skipped guests again" : "All sent ✓"; go.disabled = !left; $("#saSkip").disabled = true;
+    }
+    const last = $("#saLast"); last.textContent = "";
+    if (lastOpened && isSent(lastOpened)) {
+      const undo = el("button", null, "Not sent? Undo"); undo.type = "button";
+      undo.addEventListener("click", () => { setSent(lastOpened, false); lastOpened = null; render(); });
+      last.append(`Marked sent: ${lastOpened.name}. `, undo); last.hidden = false;
+    } else last.hidden = true;
+  }
+  $("#saGo").addEventListener("click", () => {
+    let cur = nextGuest();
+    if (!cur && skipped.size) { skipped.clear(); cur = nextGuest(); if (cur) { render(); return; } }
+    if (!cur) return;
+    openWhatsApp(cur); setSent(cur, true); lastOpened = cur; render();
+  });
+  $("#saSkip").addEventListener("click", () => { const cur = nextGuest(); if (cur) { skipped.add(cur); render(); } });
+  $("#saReset").addEventListener("click", () => {
+    if (!confirm("Mark every guest in this list as NOT sent?\n\nUse this only if you want to send the invitations again.")) return;
+    sendable().forEach(r => setSent(r, false)); skipped.clear(); lastOpened = null; render(); toast("Sent status cleared");
+  });
+
   /* ---------- Table ---------- */
   const TYPE_LABEL = { individual: "Individual (આપશ્રી)", couple: "Couple (આપ બંને)", family: "Family (સહકુટુંબ)" };
   const LANG_LABEL = { gu: "Gujarati", en: "English" };
@@ -182,6 +244,8 @@
     rows.forEach((r, idx) => {
       if (f === "ok" && r.level === "err") return;
       if (f === "issue" && r.level === "ok") return;
+      if (f === "unsent" && (!r.url || !r.digits || isSent(r))) return;
+      if (f === "sent" && !isSent(r)) return;
       if (q && !(r.name.toLowerCase().includes(q) || (qd && (r.digits || r.mobile).replace(/\D/g, "").includes(qd)) || r.relation.toLowerCase().includes(q))) return;
       const tr = el("tr");
       tr.append(el("td", null, r.line), el("td", "name", r.name || "—"), el("td", null, r.mobile), el("td", null, r.relation));
@@ -198,7 +262,12 @@
         const open = el("a", "btn ghost mini", "Open"); open.href = r.url; open.target = "_blank"; open.rel = "noopener";
         const copy = el("button", "btn ghost mini", "Copy"); copy.type = "button"; copy.addEventListener("click", () => copyText(r.url));
         tdLink.append(open, copy);
-        const w = waLink(r); if (w) { const wa = el("a", "btn mini", "WhatsApp"); wa.href = w; wa.target = "_blank"; wa.rel = "noopener"; wa.style.background = "#1f9d55"; wa.style.borderColor = "#1f9d55"; tdLink.append(wa); }
+        if (r.digits) {
+          const wa = el("button", "btn mini wa", "WhatsApp"); wa.type = "button";
+          wa.addEventListener("click", () => { openWhatsApp(r); setSent(r, true); lastOpened = r; render(); });
+          tdLink.append(wa);
+          if (isSent(r)) tdLink.append(el("span", "sent-tag", "✓ Sent"));
+        }
       }
       const tdS = el("td"); tdS.append(el("span", "badge " + r.level, r.status));
       tr.append(tdL, tdT, tdLink, tdS);
@@ -210,14 +279,15 @@
     $("#stats").innerHTML = "";
     [[total, "Rows in file"], [gen, "Links generated"], [fam, "Family invitations"], [warn, "Generated with notes"], [err, "Skipped (missing / duplicate)"]]
       .forEach(([n, l]) => { const s = el("div", "stat"); s.append(el("b", null, n), el("span", null, l)); $("#stats").append(s); });
+    renderQueue();
   }
   $("#search").addEventListener("input", render);
   $("#filter").addEventListener("change", render);
 
   /* ---------- Export ---------- */
-  const HEAD = ["Guest Name", "Mobile Number", "Relation", "Language", "Invitation Type", "Personalized Invitation URL", "WhatsApp Send Link", "Status"];
+  const HEAD = ["Guest Name", "Mobile Number", "Relation", "Language", "Invitation Type", "Personalized Invitation URL", "WhatsApp Send Link", "Status", "WhatsApp Sent"];
   function exportRows() {
-    return rows.map(r => [r.name, r.mobile, r.relation, r.level === "err" ? r.langRaw : LANG_LABEL[r.lang], r.level === "err" ? r.typeRaw : TYPE_LABEL[r.type].split(" ")[0], r.url, waLink(r), r.status, ...r.extras]);
+    return rows.map(r => [r.name, r.mobile, r.relation, r.level === "err" ? r.langRaw : LANG_LABEL[r.lang], r.level === "err" ? r.typeRaw : TYPE_LABEL[r.type].split(" ")[0], r.url, waLink(r), r.status, isSent(r) ? "Yes" : "", ...r.extras]);
   }
   function stamp() { const d = new Date(), p = n => String(n).padStart(2, "0"); return `${d.getFullYear()}${p(d.getMonth() + 1)}${p(d.getDate())}-${p(d.getHours())}${p(d.getMinutes())}`; }
   $("#dlXlsx").addEventListener("click", () => {
@@ -234,7 +304,7 @@
       const mref = XLSX.utils.encode_cell({ r: i + 1, c: 1 });   // keep mobile numbers as text (no 9.87E+09)
       if (ws[mref]) { ws[mref].t = "s"; ws[mref].v = String(r[1]); }
     });
-    ws["!cols"] = [{ wch: 28 }, { wch: 15 }, { wch: 14 }, { wch: 11 }, { wch: 16 }, { wch: 70 }, { wch: 40 }, { wch: 34 }, ...extraCols.map(() => ({ wch: 16 }))];
+    ws["!cols"] = [{ wch: 28 }, { wch: 15 }, { wch: 14 }, { wch: 11 }, { wch: 16 }, { wch: 70 }, { wch: 40 }, { wch: 34 }, { wch: 14 }, ...extraCols.map(() => ({ wch: 16 }))];
     ws["!autofilter"] = { ref: XLSX.utils.encode_range({ s: { r: 0, c: 0 }, e: { r: data.length, c: head.length - 1 } }) };
     const wb = XLSX.utils.book_new(); XLSX.utils.book_append_sheet(wb, ws, "Invitation Links");
     XLSX.writeFile(wb, `${sourceName}-invitation-links-${stamp()}.xlsx`, { compression: true });

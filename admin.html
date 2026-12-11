@@ -55,12 +55,40 @@
     <section class="card" id="results" hidden>
       <h2><span class="step">3</span> Review &amp; download</h2>
       <div class="stats" id="stats"></div>
+
+      <!-- Send to everyone, one after another -->
+      <div class="sendall" id="sendAll">
+        <div class="sendall__head">
+          <div>
+            <h3>📲 Send to everyone on WhatsApp</h3>
+            <p class="help small">WhatsApp does not let any website send messages by itself, so it goes one guest at a time:
+              press the green button → WhatsApp opens that guest's chat with the message and link ready → press <b>Send</b> in WhatsApp →
+              come back here and press the green button again for the next guest. Progress is saved in this browser, so you can stop and continue later.</p>
+          </div>
+          <div class="sendall__count" id="saCount"></div>
+        </div>
+        <div class="sendall__bar" aria-hidden="true"><span id="saBar"></span></div>
+        <div class="sendall__now" id="saNow"></div>
+        <div class="row row--wrap">
+          <button class="btn wa big" id="saGo" type="button"></button>
+          <button class="btn ghost" id="saSkip" type="button">Skip this guest</button>
+        </div>
+        <p class="sendall__last" id="saLast" hidden></p>
+        <div class="row row--wrap sendall__opts">
+          <label class="check"><input type="checkbox" id="saApp"> I use the WhatsApp app on this computer: open it directly (no new browser tab each time)</label>
+          <span class="spacer"></span>
+          <button class="btn ghost mini" id="saReset" type="button">Reset sent status</button>
+        </div>
+      </div>
+
       <div class="row row--wrap toolbar">
         <input type="search" id="search" placeholder="Search by name or mobile…">
         <select id="filter">
           <option value="all">All rows</option>
           <option value="ok">Generated</option>
           <option value="issue">Needs attention</option>
+          <option value="unsent">Not sent on WhatsApp</option>
+          <option value="sent">Sent on WhatsApp</option>
         </select>
         <span class="spacer"></span>
         <button class="btn" id="dlXlsx" type="button">⬇ Download Excel</button>

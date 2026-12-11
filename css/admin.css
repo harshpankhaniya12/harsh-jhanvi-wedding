@@ -59,3 +59,24 @@ td.links .btn { margin-right: 4px; }
 .toast { position: fixed; left: 50%; bottom: 22px; transform: translate(-50%, 160%); opacity: 0; visibility: hidden; background: var(--maroon-d); color: #fff; padding: 10px 18px; border-radius: 999px; transition: transform .3s; z-index: 10; }
 .toast.on { transform: translate(-50%, 0); opacity: 1; visibility: visible; }
 @media (max-width: 640px) { .top { flex-direction: column; align-items: flex-start; } }
+
+/* ---------- Send to everyone on WhatsApp ---------- */
+.sendall { margin: 16px 0 6px; padding: 18px clamp(14px, 2.5vw, 22px); border: 1px solid #bfe3cd; border-radius: 12px; background: linear-gradient(180deg, #f2fbf5, #fff); }
+.sendall h3 { margin: 0 0 4px; font: 600 1.2rem/1.3 "Cormorant Garamond", serif; color: #14663b; }
+.sendall__head { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.sendall__count { flex: 0 0 auto; text-align: right; font-size: .8rem; color: var(--soft); }
+.sendall__count b { display: block; font: 600 1.8rem/1.1 "Cormorant Garamond", serif; color: #14663b; }
+.sendall__bar { height: 6px; border-radius: 99px; background: #dcefe3; overflow: hidden; }
+.sendall__bar span { display: block; height: 100%; width: 0; background: #1f9d55; transition: width .3s; }
+.sendall__now { margin-top: 12px; font-size: .92rem; color: var(--soft); }
+.sendall__now b { color: var(--ink); font-size: 1.05rem; }
+.sendall__last { margin: 10px 0 0; font-size: .85rem; color: var(--soft); }
+.sendall__last button { font: inherit; color: var(--maroon); background: none; border: 0; padding: 0; text-decoration: underline; cursor: pointer; }
+.sendall__opts { margin-top: 10px; font-size: .85rem; color: var(--soft); }
+.check { display: inline-flex; gap: 8px; align-items: center; cursor: pointer; }
+.btn.wa { background: #1f9d55; border-color: #1f9d55; }
+.btn.wa:hover { background: #17814a; }
+.btn.big { padding: 12px 22px; font-size: 1rem; white-space: normal; text-align: left; }
+.btn:disabled { opacity: .5; cursor: default; }
+.sent-tag { display: inline-block; margin-left: 4px; font-size: .76rem; color: var(--ok); white-space: nowrap; }
+@media (max-width: 640px) { .sendall__head { flex-direction: column; } .sendall__count { text-align: left; } .btn.big { width: 100%; } }
