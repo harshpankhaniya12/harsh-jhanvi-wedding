@@ -302,7 +302,7 @@ window.I18N = {
     /* cinematic redesign */
     openLead: "કુળદેવી શ્રી હરસિદ્ધિ માતાજીના આશીર્વાદ સાથે",
     openWeds: "ના શુભ લગ્ન",
-    sealHint: "આમંત્રણ ખોલવા મુદ્રા પર સ્પર્શ કરો",
+    sealHint: "ઉપરના બટન પર ક્લિક કરીને આપનું આમંત્રણ જુઓ",
     heroKicker: "શુભ વિવાહ",
     storyKicker: "પ્રી-વેડિંગ",
     storyTitle2: "અમારી પ્રેમ કહાની",
@@ -417,7 +417,7 @@ window.I18N = {
     /* cinematic redesign */
     openLead: "With the blessings of Kuldevi Shri Harsiddhi Mataji",
     openWeds: "weds",
-    sealHint: "Touch the seal to open your invitation",
+    sealHint: "Click the button above to see your invitation",
     heroKicker: "Shubh Vivah",
     storyKicker: "Pre-wedding",
     storyTitle2: "Our Love Story",

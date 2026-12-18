@@ -229,3 +229,29 @@ html[lang="gu"] .hn { font-size: clamp(2.5rem, 6vw, 4.6rem); }
   .intro.s1 .intro__art { opacity: .55; }
   .intro__wm { left: 4%; right: 4%; }
 }
+
+/* Opening button: a clear "Open Invitation" pill instead of the round seal, so every guest knows where to tap */
+.intro__stage .seal { width: auto; height: auto; margin: 14px auto 0; display: inline-flex; border-radius: 999px; }
+.intro__stage .seal__btn { position: relative; overflow: hidden; display: inline-flex; align-items: center; gap: 12px;
+  padding: 15px 30px 15px 24px; border-radius: 999px; color: #fbf3e2;
+  font: 600 1.12rem/1 var(--sans); letter-spacing: .03em;
+  background: linear-gradient(180deg, #9a2f3c, #7a1f2b);
+  box-shadow: 0 0 0 1.5px #c9a25a, 0 0 0 5px rgba(251,244,228,.9), 0 0 0 6px rgba(184,137,59,.6), 0 14px 28px -10px rgba(94,26,36,.6);
+  transition: transform .35s var(--ease), box-shadow .35s var(--ease); }
+html[lang="en"] .intro__stage .seal__btn { font: 500 1.02rem/1 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+.intro__stage .seal__btn::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%;
+  background: linear-gradient(100deg, transparent, rgba(255,236,190,.45), transparent); transform: skewX(-18deg);
+  animation: btnShine 3.2s ease-in-out 1.5s infinite; }
+@keyframes btnShine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+.intro__stage .seal svg { width: 22px; height: 22px; fill: none; stroke: #f3d9a0; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+.intro__stage .seal__arrow { width: 18px !important; animation: btnNudge 1.4s ease-in-out infinite; }
+@keyframes btnNudge { 0%, 100% { transform: translateX(0); } 50% { transform: translateX(5px); } }
+.intro__stage .seal__ring { inset: -6px; border-radius: 999px; border: 1.5px solid rgba(154,47,60,.45); }
+.intro__stage .seal:hover .seal__btn { transform: translateY(-2px); box-shadow: 0 0 0 1.5px #c9a25a, 0 0 0 5px rgba(251,244,228,.9), 0 0 0 6px rgba(184,137,59,.8), 0 18px 32px -10px rgba(94,26,36,.7); }
+.intro__stage .seal:active .seal__btn { transform: scale(.97); }
+.intro__stage .intro__hint { margin-top: 14px; font-size: .9rem; letter-spacing: .02em; }
+.intro.is-opening .seal__btn { opacity: 0; transform: scale(.94); transition: opacity .4s, transform .5s var(--ease); }
+@media (max-width: 760px) { .intro__stage .seal__btn { padding: 14px 24px 14px 20px; font-size: 1.05rem; gap: 10px; } }
+@media (prefers-reduced-motion: reduce) { .intro__stage .seal__btn::after, .intro__stage .seal__arrow { animation: none; } }
+.intro__stage .seal__ring { animation: btnRing 2.4s ease-out infinite; }
+@keyframes btnRing { from { transform: scale(.96); opacity: .9; } to { transform: scale(1.12, 1.35); opacity: 0; } }
