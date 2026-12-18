@@ -27,6 +27,16 @@
     saveDate: photos[2],
     closing: photos[4],
 
+    /* Photo beside each function card (change any of them to another photo) */
+    eventPhotos: {
+      sanji: photos[0], dandiya: photos[1], mandap: photos[2], mameru: photos[3],
+      bhojan: photos[4], jaan: photos[0], hastmelap: photos[1]
+    },
+
+    /* Top painting on the first screen (Shiv-Parvati hands, wide image ~2000×1000).
+       Leave "" to show photo 1 there, softened to look painted. */
+    art: "media/art/shiv-parvati.jpg",   // original painting made with Figma AI for this site
+
     /* Pre-wedding videos: MP4 files in media/videos, or YouTube links (optional) */
     videos: [
       // { src: "media/videos/pre-wedding.mp4", poster: "media/photos/prewedding-1.jpg" },

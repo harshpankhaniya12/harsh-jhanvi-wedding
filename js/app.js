@@ -78,7 +78,7 @@
       for (const p of parts) {
         p.x += p.vx; p.y += p.vy; p.a += .02; if (p.y < -5) { p.y = h + 5; p.x = Math.random() * w; }
         const o = .35 + Math.sin(p.a) * .3;
-        x.beginPath(); x.arc(p.x, p.y, p.r * 1.3, 0, 7); x.fillStyle = p.r > 1.2 ? `rgba(201,163,92,${o})` : `rgba(214,112,140,${o})`; x.shadowColor = "rgba(232,150,170,.7)"; x.shadowBlur = 6; x.fill();
+        x.beginPath(); x.arc(p.x, p.y, p.r * 1.3, 0, 7); x.fillStyle = p.r > 1.2 ? `rgba(201,163,92,${o})` : `rgba(160,70,60,${o})`; x.shadowColor = "rgba(232,150,170,.7)"; x.shadowBlur = 6; x.fill();
       }
       raf = requestAnimationFrame(loop);
     };
@@ -113,13 +113,39 @@
     }
     (M.hero || []).forEach((u, i) => { box.append(img(u, { w: 1000, sizes: "(max-width:900px) 80vw, 40vw", lazy: i > 0, alt: "" })); const b = el("i"); b.append(el("b")); bars.append(b); });
     if ((M.hero || []).length < 2) bars.hidden = true;
-    // a few drifting petals over the blush background
+    // top painting (paper theme): MEDIA.art, or a couple photo softened to look painted
+    const art = $("#heroArt");
+    if (art) { const src = M.art || (M.hero || [])[0] || (M.photos || [])[0]; if (src) art.src = src; art.classList.toggle("is-photo", !M.art); }
+    if (M.art) initHandsMeet();
+    // a few drifting petals over the paper background
     const pe = $("#heroPetals");
     if (pe && !RM) for (let i = 0; i < 16; i++) {
       const s = useSvg("petal", "0 0 40 40"); s.setAttribute("class", "h-petal");
-      s.style.cssText = `left:${rnd(0, 100)}%;animation-duration:${rnd(11, 19)}s;animation-delay:-${rnd(0, 19)}s;--dx:${rnd(-140, 140)}px;width:${rnd(12, 22)}px;height:${rnd(12, 22)}px;fill:${["#f0a6b8", "#f7c6d2", "#e6879f", "#e8c98f"][i % 4]}`;
+      s.style.cssText = `left:${rnd(0, 100)}%;animation-duration:${rnd(11, 19)}s;animation-delay:-${rnd(0, 19)}s;--dx:${rnd(-140, 140)}px;width:${rnd(12, 22)}px;height:${rnd(12, 22)}px;fill:${["#d99aa0", "#e8c1a0", "#c97a62", "#d8b36a"][i % 4]}`;
       pe.append(s);
     }
+  }
+  // Shiv-Parvati painting: rises out of the paper, then a golden glow and sparks where the hands hold
+  function initHandsMeet() {
+    const pa = $("#paperArt"), sp = $("#artSparks");
+    if (!pa || !sp) return;
+    pa.classList.add("has-art");
+    for (let i = 0; i < 14; i++) {
+      const s = el("i"), a = (i / 14) * Math.PI * 2 + rnd(-.2, .2), d = rnd(60, 150);
+      s.style.cssText = `--x:${(Math.cos(a) * d).toFixed(0)}px;--y:${(Math.sin(a) * d * .7).toFixed(0)}px;--s:${rnd(3, 7).toFixed(1)}px;animation-delay:${rnd(0, .25).toFixed(2)}s`;
+      sp.append(s);
+    }
+    if (RM) return;
+    pa.removeAttribute("aria-hidden"); pa.setAttribute("role", "img"); pa.setAttribute("aria-label", "Shiv-Parvati");
+    pa.addEventListener("click", () => {     // tap the painting to see it appear again
+      $$(".paper-art__img, .paper-art__glow, .paper-art__sparks i").forEach(n => { n.style.animation = "none"; void n.offsetWidth; n.style.animation = ""; });
+    });
+  }
+  // pillar + latkans copied from the first card, so every card looks like it
+  function cardDeco() {
+    const f = document.createDocumentFragment();
+    [".hero__content > .pillar", ".hero__content > .latkans"].forEach(s => { const n = $(s); if (n) f.append(n.cloneNode(true)); });
+    return f;
   }
   function showSlide(i) {
     const imgs = $$("#heroSlides img"), bars = $$("#heroBars i"); if (!imgs.length) return;
@@ -166,6 +192,8 @@
   function renderLetter() {
     const badge = $("#inviteBadge"), pl = $("#personalLine"), cl = $("#closingLine"), g = $("#greeting");
     g.textContent = guest ? fill(t("greet." + guest.type)) : t("genericGreeting");
+    // guest's name on the top card, like the printed card's "સ્નેહી શ્રી, ____"
+    const hg = $("#heroGuest"); if (hg) { hg.textContent = guest ? fill(t("greet." + guest.type)) : t("genericGreeting"); hg.classList.toggle("is-named", !!guest); }
     splitWords(g); g.classList.remove("is-in"); revealIO && revealIO.observe(g);
     badge.hidden = !guest; pl.hidden = !guest; cl.hidden = !guest;
     if (guest) { badge.textContent = t("inviteBadge." + guest.type); pl.textContent = t("personal." + guest.type); cl.textContent = t("personal.closing"); const rn = $("#rsvpName"); if (!rn.dataset.touched) rn.value = guest.name; }
@@ -321,14 +349,25 @@
         const grid = el("div", "chapter__grid");
 
         const media = el("div", "chapter__media");
-        // no photo per function: an illustrated emblem in the function's own colours
-        const em = el("div", "emblem"); em.dataset.reveal = "zoom";
-        const core = el("div", "emblem__core");
-        core.append(useSvg("ic-" + ev.icon), el("span", "emblem__time", ev[lang].time));
-        em.append(el("div", "emblem__ring"), el("div", "emblem__dash"), core);
-        media.append(el("span", "chapter__numeral", ROMAN[n]), em);
+        // a pre-wedding photo beside each function card (MEDIA.eventPhotos, else the 5 photos in turn);
+        // with no photos at all, an illustrated emblem in the function's own colours
+        const pics = M.photos || [], ph = (M.eventPhotos && M.eventPhotos[ev.id]) || pics[n % (pics.length || 1)];
+        if (ph) {
+          const fr = el("div", "arch-frame"); fr.dataset.reveal = "mask";
+          const pi = img(ph, { w: 900, sizes: "(max-width:900px) 78vw, 420px", alt: "Harsh & Jhanvi" });
+          fr.append(pi); fr.addEventListener("click", () => openLbSrc(ph)); media.append(fr);
+        } else {
+          const em = el("div", "emblem"); em.dataset.reveal = "zoom";
+          const core = el("div", "emblem__core");
+          core.append(useSvg("ic-" + ev.icon), el("span", "emblem__time", ev[lang].time));
+          em.append(el("div", "emblem__ring"), el("div", "emblem__dash"), core);
+          media.append(el("span", "chapter__numeral", ROMAN[n]), em);
+        }
 
-        const text = el("div", "chapter__text");
+        // the function's details sit on a paper card like the first one (pillar + latkans)
+        const text = el("div", "chapter__text pcard");
+        text.append(cardDeco(), useSvg("ic-" + ev.icon, "0 0 64 64"));
+        text.lastChild.classList.add("pcard__icon");
         const lab = el("p", "chapter__label", `${t("chapter")} ${num(n + 1)} · ${day[lang].weekday}`); lab.dataset.reveal = "up";
         const h = el("h3", "chapter__name"); h.append(document.createTextNode(ev.gu.name)); h.dataset.reveal = "up";
         const en = el("span", "chapter__en", lang === "en" ? ev.en.sub || ev.en.name : ev.en.name); h.append(en);
@@ -482,6 +521,7 @@
     const sd = M.saveDate || (M.hero || [])[0];
     $("#saveBig").style.backgroundImage = bgUrl(sd, 1400);
     $("#closingBg").style.backgroundImage = bgUrl(M.closing || (M.hero || [])[0], 1200);
+    const ci = $("#closingImg"), C = M.closing || (M.hero || [])[0]; if (ci && C) ci.src = src(C, 900);
     $("#menuPhoto").style.backgroundImage = bgUrl((M.hero || [])[1] || (M.hero || [])[0], 1200);
     const li = $("#letterImg"); const L = M.letter || (M.hero || [])[0];
     if (L) { li.src = src(L, 900); if (isUnsplash(L)) { li.srcset = `${src(L, 600)} 600w, ${src(L, 900)} 900w, ${src(L, 1300)} 1300w`; li.sizes = "(max-width:860px) 78vw, 440px"; } li.loading = "lazy"; }

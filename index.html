@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Harsh ❤ Jhanvi · Shubh Vivah · 4 March 2027</title>
   <meta name="description" content="Harsh weds Jhanvi: Thursday, 4 March 2027. Wedding celebrations in Ahmedabad and Dhoraji. ચિ. હર્ષ ના શુભ લગ્ન ચિ. જાન્હવી.">
-  <meta name="theme-color" content="#14060a">
+  <meta name="theme-color" content="#f3e8d2">
   <!-- Social preview (WhatsApp / Facebook). After hosting, add a couple photo as the preview image:
        <meta property="og:image" content="https://YOUR-SITE/media/photos/hero-1.jpg"> -->
   <meta property="og:type" content="website">
@@ -18,6 +18,7 @@
   <link rel="preconnect" href="https://images.unsplash.com">
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Italiana&family=Pinyon+Script&family=Jost:wght@300;400;500&family=Rasa:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Hind+Vadodara:wght@300;400;500;600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/paper.css">
 </head>
 <body class="is-locked">
 
@@ -36,7 +37,7 @@
     <svg class="intro__names" id="introNames" viewBox="0 0 1000 300" aria-hidden="true">
       <defs>
         <linearGradient id="gFoil" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0" stop-color="#c9708a"/><stop offset=".35" stop-color="#b8893b"/><stop offset=".6" stop-color="#9c4a66"/><stop offset="1" stop-color="#c9a35c"/>
+          <stop offset="0" stop-color="#7a2230"/><stop offset=".35" stop-color="#b8893b"/><stop offset=".6" stop-color="#8a2a35"/><stop offset="1" stop-color="#c9a35c"/>
         </linearGradient>
       </defs>
       <text id="introG" x="500" y="128" text-anchor="middle"></text>
@@ -80,11 +81,10 @@
   <div class="menu__photo" id="menuPhoto" aria-hidden="true"></div>
   <nav class="menu__links">
     <a href="#invite" data-go><small>01</small><span data-i18n="nav.invite"></span></a>
-    <a href="#story" data-go><small>02</small><span data-i18n="storyTitle2"></span></a>
-    <a href="#celebrations" data-go><small>03</small><span data-i18n="nav.events"></span></a>
-    <a href="#journey" data-go><small>04</small><span data-i18n="nav.venues"></span></a>
-    <a href="#blessings" data-go><small>05</small><span data-i18n="nav.family"></span></a>
-    <a href="#rsvp" data-go><small>06</small><span data-i18n="nav.rsvp"></span></a>
+    <a href="#celebrations" data-go><small>02</small><span data-i18n="nav.events"></span></a>
+    <a href="#journey" data-go><small>03</small><span data-i18n="nav.venues"></span></a>
+    <a href="#blessings" data-go><small>04</small><span data-i18n="nav.family"></span></a>
+    <a href="#rsvp" data-go><small>05</small><span data-i18n="nav.rsvp"></span></a>
   </nav>
   <p class="menu__foot"><span data-i18n="dateLong"></span> · <span data-i18n="tithi"></span></p>
 </div>
@@ -98,7 +98,33 @@
       <div class="hero__arch"><div class="hero__slides" id="heroSlides"></div></div>
       <div class="hero__bars" id="heroBars"></div>
     </div>
+    <!-- top painting (Shiv-Parvati hands): set MEDIA.art in js/media.js; until then a couple photo is shown softly -->
+    <!-- the two hands slide in from both sides and meet (tap the painting to replay) -->
+    <div class="paper-art" id="paperArt" aria-hidden="true">
+      <div class="paper-art__frame">
+        <div class="paper-art__stage">
+          <img class="paper-art__hand paper-art__hand--l" alt="">
+          <img class="paper-art__hand paper-art__hand--r" alt="">
+          <img class="paper-art__img" id="heroArt" alt="">
+          <span class="paper-art__glow"></span>
+          <span class="paper-art__sparks" id="artSparks"></span>
+        </div>
+      </div>
+      <svg class="sprig sprig--l" viewBox="0 0 90 140"><use href="#sprig"/></svg>
+      <svg class="lotus lotus--r" viewBox="0 0 120 84"><use href="#lotus"/></svg>
+      <svg class="lotus lotus--s" viewBox="0 0 120 84"><use href="#lotus"/></svg>
+    </div>
     <div class="hero__content">
+      <!-- carved wooden pillar on the card's left edge, latkans hanging from its top-right corner -->
+      <div class="pillar" aria-hidden="true">
+        <svg class="pillar__cap" viewBox="0 0 48 70"><use href="#pillarCap"/></svg>
+        <span class="pillar__shaft"></span>
+        <svg class="pillar__base" viewBox="0 0 48 56"><use href="#pillarBase"/></svg>
+      </div>
+      <div class="latkans" aria-hidden="true"><svg class="latkan" viewBox="0 0 24 170"><use href="#latkan"/></svg><svg class="latkan latkan--2" viewBox="0 0 24 170"><use href="#latkan"/></svg><svg class="latkan latkan--3" viewBox="0 0 24 170"><use href="#latkan"/></svg></div>
+      <svg class="ganesh" viewBox="0 0 64 64" aria-hidden="true"><use href="#ganesh"/></svg>
+      <p class="hero__hosts" data-i18n="heroHosts"></p>
+      <p class="hero__guest" id="heroGuest"></p>
       <p class="hero__inv" id="heroInv"></p>
       <p class="kicker" data-i18n="heroKicker"></p>
       <h2 class="hero__names">
@@ -130,7 +156,9 @@
       </div>
       <svg class="invite__toran" viewBox="0 0 300 60" aria-hidden="true"><use href="#toran"/></svg>
     </div>
-    <article class="invite__card">
+    <article class="invite__card pcard">
+      <div class="pillar" aria-hidden="true"><svg class="pillar__cap" viewBox="0 0 48 70"><use href="#pillarCap"/></svg><span class="pillar__shaft"></span><svg class="pillar__base" viewBox="0 0 48 56"><use href="#pillarBase"/></svg></div>
+      <div class="latkans" aria-hidden="true"><svg class="latkan" viewBox="0 0 24 170"><use href="#latkan"/></svg><svg class="latkan latkan--2" viewBox="0 0 24 170"><use href="#latkan"/></svg><svg class="latkan latkan--3" viewBox="0 0 24 170"><use href="#latkan"/></svg></div>
       <p class="invite__shri" data-i18n="letterTitle"></p>
       <p class="invite__shloka" data-i18n="shloka"></p>
       <span class="invite__badge" id="inviteBadge" hidden></span>
@@ -295,7 +323,10 @@
   <!-- ============================================================ CLOSING -->
   <section class="closing" id="closing">
     <div class="closing__bg parallax" data-speed="-0.12" id="closingBg" aria-hidden="true"></div>
-    <div class="closing__inner">
+    <div class="closing__photo"><div class="arch-frame" data-reveal="mask"><img id="closingImg" alt="Harsh & Jhanvi" loading="lazy"></div></div>
+    <div class="closing__inner pcard">
+      <div class="pillar" aria-hidden="true"><svg class="pillar__cap" viewBox="0 0 48 70"><use href="#pillarCap"/></svg><span class="pillar__shaft"></span><svg class="pillar__base" viewBox="0 0 48 56"><use href="#pillarBase"/></svg></div>
+      <div class="latkans" aria-hidden="true"><svg class="latkan" viewBox="0 0 24 170"><use href="#latkan"/></svg><svg class="latkan latkan--2" viewBox="0 0 24 170"><use href="#latkan"/></svg><svg class="latkan latkan--3" viewBox="0 0 24 170"><use href="#latkan"/></svg></div>
       <svg class="closing__toran" viewBox="0 0 300 60" aria-hidden="true"><use href="#toran"/></svg>
       <h2 class="display display--light" data-i18n="closingTitle"></h2>
       <p class="closing__sub" data-i18n="closingSub"></p>
@@ -332,6 +363,59 @@
 <!-- ============================================================ SVG LIBRARY -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <defs>
+    <!-- paper theme ornaments -->
+    <symbol id="ganesh" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M25 15l3-6 4 4 4-4 3 6"/><path d="M23.5 16.5h17"/><circle cx="32" cy="7" r="1.2" fill="currentColor"/>
+      <path d="M24 17c-1.5 8 1 14 8 15.5c7-1.5 9.5-7.5 8-15.5"/>
+      <path d="M24 19c-7-4-13 0-13 7s5 10 10 9c2-.5 3.5-2 4-4"/><path d="M40 19c7-4 13 0 13 7s-5 10-10 9c-2-.5-3.5-2-4-4"/>
+      <path d="M15.5 25c1.5 2 3 3 5 3M48.5 25c-1.5 2-3 3-5 3" opacity=".6"/>
+      <path d="M27.5 22.5q1.6-1.2 3.2 0M33.3 22.5q1.6-1.2 3.2 0"/><path d="M32 17.5v3"/>
+      <path d="M32 32.5c0 5-1 9.5-4 12.5c-2.5 2.5-6 1.5-5-1.5c.6-1.8 2.8-1.8 3.4-.4"/><path d="M36 31.5l3 4"/>
+      <path d="M22 40c-3 6-2 14 4 18h12c6-4 7-12 4-18"/><path d="M27 52c3 2 7 2 10 0"/>
+      <circle cx="43" cy="49" r="3"/><path d="M41.5 46.5l1.5-2 1.5 2"/>
+    </g></symbol>
+    <symbol id="lotus" viewBox="0 0 120 84">
+      <defs>
+        <linearGradient id="lp1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3c4c4"/><stop offset="1" stop-color="#d9848c"/></linearGradient>
+        <linearGradient id="lp2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7d9d4"/><stop offset="1" stop-color="#e6a2a2"/></linearGradient>
+      </defs>
+      <path d="M28 76Q60 64 92 76Q60 86 28 76Z" fill="#8c9a62" opacity=".85"/>
+      <path d="M60 70C40 72 20 62 8 46C30 44 48 54 60 70Z" fill="url(#lp2)" stroke="#c77a80" stroke-width=".6"/>
+      <path d="M60 70C80 72 100 62 112 46C90 44 72 54 60 70Z" fill="url(#lp2)" stroke="#c77a80" stroke-width=".6"/>
+      <path d="M60 70C42 62 32 44 31 24C46 32 57 48 60 70Z" fill="url(#lp1)" stroke="#c06c74" stroke-width=".6"/>
+      <path d="M60 70C78 62 88 44 89 24C74 32 63 48 60 70Z" fill="url(#lp1)" stroke="#c06c74" stroke-width=".6"/>
+      <path d="M60 8C71 26 72 50 60 70C48 50 49 26 60 8Z" fill="url(#lp2)" stroke="#c06c74" stroke-width=".6"/>
+      <path d="M60 18V62M45 34Q52 48 58 64M75 34Q68 48 62 64" stroke="#c06c74" stroke-width=".4" fill="none" opacity=".55"/>
+    </symbol>
+    <symbol id="latkan" viewBox="0 0 24 170"><g>
+      <path d="M12 0V58" stroke="#a87c36" stroke-width="1"/>
+      <circle cx="12" cy="18" r="3" fill="#c79a45"/><circle cx="12" cy="30" r="2.4" fill="#8a2a35"/><circle cx="12" cy="41" r="3" fill="#c79a45"/><circle cx="12" cy="52" r="2.4" fill="#2f6b55"/>
+      <path d="M5 74C5 62 8 58 12 58S19 62 19 74Z" fill="#c79a45" stroke="#8d6526" stroke-width=".8"/>
+      <path d="M5 74H19" stroke="#8d6526" stroke-width="1.6"/><circle cx="12" cy="66" r="2" fill="#8a2a35"/>
+      <path d="M6 76L5 112M8 76L7.5 116M10 76L10 118M12 76V120M14 76L14 118M16 76L16.5 116M18 76L19 112" stroke="#8a2a35" stroke-width="1.3" stroke-linecap="round"/>
+      <circle cx="12" cy="126" r="2.6" fill="#c79a45"/>
+    </g></symbol>
+    <symbol id="pillarCap" viewBox="0 0 48 70"><g stroke="#3d1f0e" stroke-width=".8">
+      <rect x="2" y="2" width="44" height="9" rx="2" fill="#7a4524"/><rect x="5" y="11" width="38" height="6" fill="#5c3018"/>
+      <path d="M7 17h34l-4 14H11Z" fill="#8a5230"/><path d="M12 22c4 4 8 4 12 0c4 4 8 4 12 0" fill="none" stroke="#c08a52"/>
+      <rect x="10" y="31" width="28" height="6" rx="3" fill="#6b3a1e"/><ellipse cx="24" cy="44" rx="13" ry="7" fill="#8a5230"/>
+      <path d="M13 44h22" stroke="#c08a52"/><rect x="12" y="51" width="24" height="5" fill="#5c3018"/>
+      <path d="M14 56h20v14H14Z" fill="#7a4524"/><path d="M18 59v8M24 59v8M30 59v8" stroke="#a8703f"/>
+    </g></symbol>
+    <symbol id="pillarBase" viewBox="0 0 48 56"><g stroke="#3d1f0e" stroke-width=".8">
+      <path d="M14 0h20v12H14Z" fill="#7a4524"/><ellipse cx="24" cy="16" rx="13" ry="6" fill="#8a5230"/><path d="M13 16h22" stroke="#c08a52"/>
+      <rect x="9" y="22" width="30" height="7" rx="2" fill="#6b3a1e"/><path d="M6 29h36l3 12H3Z" fill="#8a5230"/>
+      <path d="M10 34c4 3 8 3 12 0c4 3 8 3 12 0" fill="none" stroke="#c08a52"/><rect x="1" y="41" width="46" height="13" rx="2" fill="#5c3018"/>
+    </g></symbol>
+    <symbol id="sprig" viewBox="0 0 90 140"><g fill="none" stroke="#7d8a55" stroke-width="1.3" stroke-linecap="round">
+      <path d="M20 138C30 100 44 64 70 10"/>
+      <g fill="#a3ae7a" stroke="none" opacity=".9">
+        <path d="M30 104c-12-2-18-10-18-18c10 2 16 8 18 18Z"/><path d="M33 98c10-6 20-4 26 2c-10 4-18 4-26-2Z"/>
+        <path d="M41 78c-12-4-16-12-14-20c9 4 14 11 14 20Z"/><path d="M45 72c9-7 19-7 25-2c-9 5-17 6-25 2Z"/>
+        <path d="M54 50c-10-5-13-13-10-20c8 5 11 12 10 20Z"/>
+      </g>
+      <g fill="#e2a3a6" stroke="none"><circle cx="70" cy="10" r="4"/><circle cx="60" cy="26" r="3"/><circle cx="26" cy="86" r="2.6"/></g>
+    </g></symbol>
     <symbol id="petal" viewBox="0 0 40 40"><path d="M20 2c7 8 10 15 0 36C10 17 13 10 20 2Z"/></symbol>
     <symbol id="leaf" viewBox="0 0 30 60"><path d="M15 0C27 14 29 36 15 60C1 36 3 14 15 0Z"/><path d="M15 4V58" stroke="rgba(0,0,0,.25)" stroke-width="1" fill="none"/></symbol>
     <symbol id="note" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>

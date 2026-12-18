@@ -250,6 +250,7 @@ window.I18N = {
       "તો આ શુભ પ્રસંગે નવદંપતિને આશીર્વાદ આપવા પધારી શોભામાં અભિવૃદ્ધિ કરશોજી."
     ],
     naShubhLagna: "ના શુભ લગ્ન",
+    heroHosts: "અ.સૌ. પદ્માબેન અને શ્રી બિપીનભાઈ મોહનભાઈ પાણખાણિયા",
     eventsTitle: "માંગલિક અવસરો",
     eventsSub: "ત્રણ દિવસનો આનંદ-ઉત્સવ",
     venueLbl: "સ્થળ",
@@ -364,6 +365,7 @@ window.I18N = {
       "We humbly request you to grace the occasion with your presence and bless the newly-wed couple."
     ],
     naShubhLagna: "weds",
+    heroHosts: "A.Sau. Padmaben & Shri Bipinbhai Mohanbhai Pankhaniya",
     eventsTitle: "Mangalik Avsaro",
     eventsSub: "Three days of celebration",
     venueLbl: "Venue",
