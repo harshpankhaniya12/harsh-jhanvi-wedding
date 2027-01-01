@@ -6,143 +6,153 @@
   <title>નિહારિકા અને પ્રિયાંશુ · શુભ સગાઈ · ૨૬ જાન્યુઆરી ૨૦૨૭</title>
   <meta name="description" content="મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭, સવારે ૧૦:૦૦ કલાકે, અમદાવાદ. આપને ભાવભર્યું આમંત્રણ છે.">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#8f0d2b">
+  <meta name="theme-color" content="#5a0d1b">
   <meta property="og:type" content="website">
   <meta property="og:title" content="નિહારિકા અને પ્રિયાંશુ · શુભ સગાઈ">
   <meta property="og:description" content="મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭, સવારે ૧૦:૦૦ કલાકે, અમદાવાદ">
-  <meta property="og:image" content="https://harshpankhaniya12.github.io/harsh-jhanvi-wedding/engagement/assets/share.jpg">
+  <meta property="og:image" content="https://harshpankhaniya12.github.io/harsh-jhanvi-wedding/engagement/assets/card.jpg">
   <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="assets/fonts/anek-gujarati-gujarati-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/fonts.css">
-  <link rel="stylesheet" href="css/style.css">
+  <link rel="preload" href="assets/fonts/noto-serif-gujarati-gujarati-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css?v=2">
+  <link rel="stylesheet" href="css/style.css?v=2">
 </head>
-<body class="tied">
+<body class="shut">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dc9b"/><stop offset=".45" stop-color="#c8923a"/><stop offset=".7" stop-color="#f3d487"/><stop offset="1" stop-color="#a86f22"/></linearGradient>
+  <radialGradient id="mg1"><stop offset="0" stop-color="#d9650a"/><stop offset=".5" stop-color="#f38a14"/><stop offset="1" stop-color="#ffab2e"/></radialGradient>
+  <radialGradient id="mg2"><stop offset="0" stop-color="#e59a0a"/><stop offset=".5" stop-color="#fbbd24"/><stop offset="1" stop-color="#ffd95e"/></radialGradient>
+  <symbol id="mandala" viewBox="-200 -200 400 400" overflow="visible"></symbol>
+  <symbol id="medal" viewBox="0 0 200 240" overflow="visible">
+    <path d="M100 4C112 30 138 38 158 54 184 74 194 98 186 122 194 148 180 176 154 192 132 205 110 212 100 236 90 212 68 205 46 192 20 176 6 148 14 122 6 98 16 74 42 54 62 38 88 30 100 4Z" fill="#580e1c" stroke="url(#gold)" stroke-width="6"/>
+    <path d="M100 22C110 42 134 48 151 62 173 80 181 100 173 122 181 146 168 170 146 183 126 195 108 201 100 217 92 201 74 195 54 183 32 170 19 146 27 122 19 100 27 80 49 62 66 48 90 42 100 22Z" fill="none" stroke="#e2b45a" stroke-width="1.4"/>
+  </symbol>
+  <symbol id="bell" viewBox="0 0 40 44"><path d="M20 2c3 0 4 2 4 4 8 3 8 14 9 21 1 4 4 6 5 9H2c1-3 4-5 5-9 1-7 1-18 9-21 0-2 1-4 4-4Z" fill="url(#gold)"/><path d="M5 31h30" stroke="#8d5a17" stroke-width="1.4"/><circle cx="20" cy="39" r="4" fill="#c8923a"/></symbol>
+</defs></svg>
 
 <div class="lang" role="group" aria-label="Language">
   <button type="button" data-lang="gu" lang="gu">ગુજરાતી</button><button type="button" data-lang="en" lang="en">English</button>
 </div>
 
-<!-- The tied cloth: opens when the guest unties the knot -->
-<div class="tie" id="tie">
-  <div class="tie__pleats" aria-hidden="true"></div>
-  <div class="tie__top">
-    <p class="tie__inv" data-t="inv1"></p>
-    <p class="tie__name" id="tieName"></p>
-    <p class="tie__for" id="tieFor" data-t="introFor"></p>
+<!-- The doors: they open when the guest taps -->
+<div class="gate" id="gate">
+  <div class="door door--l" aria-hidden="true"><svg class="door__m"><use href="#mandala"/></svg></div>
+  <div class="door door--r" aria-hidden="true"><svg class="door__m"><use href="#mandala"/></svg></div>
+  <div class="toran" aria-hidden="true"></div>
+  <div class="gate__in">
+    <div class="gate__top">
+      <p class="gate__for" id="tieFor" data-t="introFor"></p>
+      <p class="gate__name" id="tieName"></p>
+    </div>
+    <div class="medal" aria-hidden="true"><svg viewBox="0 0 200 240"><use href="#medal"/></svg><img src="assets/art/ganesh.webp" alt=""></div>
+    <div class="gate__bot">
+      <button class="btn btn--gold" id="untie" type="button" data-t="open"></button>
+    </div>
   </div>
-  <button class="tie__knot" id="untie" type="button" aria-describedby="untieHint">
-    <svg viewBox="35 45 230 245" id="knot" aria-hidden="true"></svg>
-    <span class="tie__btn" data-t="open"></span>
-  </button>
-  <p class="tie__hint" id="untieHint" data-t="openHint"></p>
 </div>
+<div class="petals" id="petals" aria-hidden="true"></div>
 
-<main id="main">
-  <section class="hero" id="hero">
-    <canvas id="cloth" aria-hidden="true"></canvas>
-    <div class="hero__in">
-      <p class="hero__inv"><span data-t="inv1"></span><span data-t="inv2"></span></p>
-      <div class="hero__rings" id="rings" aria-hidden="true"></div>
-      <h1 class="hero__names">
-        <span class="nm" id="nmB" data-t="bride"></span>
-        <span class="hero__with" data-t="with"></span>
-        <span class="nm" id="nmG" data-t="groom"></span>
-      </h1>
-      <p class="hero__occ" data-t="occasion"></p>
-      <p class="hero__date"><span data-t="heroDate"></span><span data-t="heroPlace"></span></p>
+<main>
+  <section class="hero maroon">
+    <svg class="hero__m hero__m--l" aria-hidden="true"><use href="#mandala"/></svg><svg class="hero__m hero__m--r" aria-hidden="true"><use href="#mandala"/></svg>
+    <div class="toran" aria-hidden="true"></div>
+    <div class="arch">
+      <div class="medal medal--arch" aria-hidden="true"><svg viewBox="0 0 200 240"><use href="#medal"/></svg><img src="assets/art/ganesh.webp" alt=""></div>
+      <svg class="arch__top" viewBox="0 0 400 130" aria-hidden="true">
+        <path d="M3 131V112C3 96 14 88 27 88 26 64 48 50 76 52 82 32 110 20 142 25 160 17 182 11 200 3 218 11 240 17 258 25 290 20 318 32 324 52 352 50 374 64 373 88 386 88 397 96 397 112V131" fill="#fdf5e8" stroke="url(#gold)" stroke-width="5"/>
+        <path d="M12 131V114C12 103 22 97 36 97 34 72 56 59 83 62 88 41 114 30 144 34 162 27 184 20 200 13 216 20 238 27 256 34 286 30 312 41 317 62 344 59 366 72 364 97 378 97 388 103 388 114V131" fill="none" stroke="#c8923a" stroke-width="1.2"/>
+      </svg>
+      <div class="arch__body">
+        <p class="hero__inv"><span data-t="inv1"></span><span data-t="inv2"></span></p>
+        <p class="hero__title" data-t="introGeneral"></p>
+        <p class="tag" data-t="occasion"></p>
+        <h1 class="hero__names"><span data-t="bride"></span><small data-t="with"></small><span data-t="groom"></span></h1>
+        <img class="hero__rings" src="assets/art/rings.webp" width="374" height="486" alt="">
+        <p class="hero__date"><span data-t="heroDate"></span><span data-t="heroPlace"></span></p>
+        <img class="fl fl--l" src="assets/art/flowers.webp" alt=""><img class="fl fl--r" src="assets/art/flowers.webp" alt="">
+      </div>
     </div>
   </section>
 
-  <section class="letter">
-    <div class="band band--red" aria-hidden="true"></div>
+  <section class="ivory letter">
     <div class="wrap">
-      <h2 class="letter__greet" id="greet"></h2>
+      <h2 id="greet"></h2>
       <p class="letter__personal" id="personal"></p>
       <p data-t="letter1"></p>
-      <div class="pair">
-        <div class="pair__one">
-          <p data-t="brideLead"></p>
-          <h3 data-t="brideFull"></h3>
-          <p class="pair__of" data-t="brideOf"></p>
-        </div>
-        <p class="pair__join" data-t="join"></p>
-        <div class="pair__one">
-          <h3 data-t="groomFull"></h3>
-          <p class="pair__of" data-t="groomOf"></p>
-          <p data-t="fixed"></p>
-        </div>
-      </div>
+      <p class="lead" data-t="brideLead"></p>
+      <h3 class="plaque" data-t="brideFull"></h3>
+      <p class="of" data-t="brideOf"></p>
+      <p class="lead" data-t="join"></p>
+      <h3 class="plaque" data-t="groomFull"></h3>
+      <p class="of" data-t="groomOf"></p>
+      <p class="lead" data-t="fixed"></p>
+      <img class="letter__box" src="assets/art/ringbox.webp" width="388" height="468" loading="lazy" alt="">
       <p data-t="letter2"></p>
     </div>
   </section>
 
-  <section class="day">
-    <div class="band" aria-hidden="true"></div>
-    <div class="wrap day__grid">
-      <div class="day__date">
-        <div class="day__num"><canvas id="dayCanvas" aria-hidden="true"></canvas><span class="nm" id="dayNum" data-t="dayNum"></span></div>
-        <p class="day__month" data-t="dayMonth"></p>
-        <p class="day__week" data-t="weekday"></p>
+  <section class="maroon day">
+    <svg class="day__m" aria-hidden="true"><use href="#mandala"/></svg>
+    <div class="wrap">
+      <h2 data-t="dayTitle"></h2>
+      <p class="day__date"><span data-t="weekday"></span><b data-t="dayNum"></b><span data-t="dayMonth"></span></p>
+      <div class="ev">
+        <div class="frame"><svg viewBox="0 0 64 48" aria-hidden="true"><g fill="none" stroke="url(#gold)" stroke-width="4"><circle cx="24" cy="28" r="15"/><circle cx="41" cy="28" r="15"/></g><path d="M17 3h14l-7 8z" fill="#f3d487"/></svg><h3 data-t="e1"></h3><p data-t="t1"></p></div>
+        <div class="frame"><svg viewBox="0 0 64 48" aria-hidden="true"><path d="M8 36a24 24 0 0 1 48 0Z" fill="none" stroke="url(#gold)" stroke-width="4" stroke-linejoin="round"/><path d="M3 43h58" stroke="#e2b45a" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="8" r="4" fill="#f3d487"/></svg><h3 data-t="e2"></h3><p data-t="t2"></p></div>
       </div>
-      <div class="day__plan">
-        <h2 data-t="dayTitle"></h2>
-        <dl>
-          <div><dt data-t="t1"></dt><dd data-t="e1"></dd></div>
-          <div><dt data-t="t2"></dt><dd data-t="e2"></dd></div>
-        </dl>
-        <p class="day__left" id="left"></p>
-        <p class="acts"><a class="btn btn--yellow" id="gcal" target="_blank" rel="noopener" data-t="cal"></a><a class="lnk" href="assets/engagement.ics" data-t="ics"></a></p>
-      </div>
+      <div class="count" id="count"><div><b id="cD"></b><span data-t="uD"></span></div><div><b id="cH"></b><span data-t="uH"></span></div><div><b id="cM"></b><span data-t="uM"></span></div><div><b id="cS"></b><span data-t="uS"></span></div></div>
+      <p class="count__msg" id="left" hidden></p>
+      <p class="acts"><a class="btn btn--gold" id="gcal" target="_blank" rel="noopener" data-t="cal"></a><a class="lnk" href="assets/engagement.ics" data-t="ics"></a></p>
     </div>
   </section>
 
-  <section class="place">
-    <div class="wrap place__grid">
-      <div>
-        <h2 data-t="placeTitle"></h2>
-        <p class="place__name" data-t="venue"></p>
-        <address data-t="address"></address>
-        <p class="acts"><a class="btn btn--red" id="dir" target="_blank" rel="noopener" data-t="directions"></a><button class="lnk" id="copy" type="button" data-t="copy"></button></p>
-        <p class="sr" id="copyMsg" role="status"></p>
-      </div>
+  <section class="ivory place">
+    <div class="wrap">
+      <h2 data-t="placeTitle"></h2>
+      <img class="place__hall" src="assets/art/hall.webp" width="464" height="196" loading="lazy" alt="">
+      <h3 data-t="venue"></h3>
+      <address data-t="address"></address>
       <div class="place__map"><iframe id="map" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+      <p class="acts"><a class="btn btn--maroon" id="dir" target="_blank" rel="noopener" data-t="directions"></a><button class="lnk" id="copy" type="button" data-t="copy"></button></p>
+      <p class="sr" id="copyMsg" role="status"></p>
     </div>
   </section>
 
-  <section class="reply">
-    <div class="band band--yellow" aria-hidden="true"></div>
-    <div class="wrap reply__grid">
-      <form id="rsvp" novalidate>
-        <h2 data-t="rsvpTitle"></h2>
-        <p data-t="rsvpLead"></p>
-        <fieldset class="opts">
-          <legend class="sr" data-t="rsvpTitle"></legend>
-          <label><input type="radio" name="a" value="yes" checked><span data-t="yes"></span></label>
-          <label><input type="radio" name="a" value="fam"><span data-t="fam"></span></label>
-          <label><input type="radio" name="a" value="no"><span data-t="no"></span></label>
-        </fieldset>
-        <div class="flds">
-          <label class="fld"><span data-t="name"></span><input id="rName" autocomplete="name" maxlength="80"></label>
-          <label class="fld fld--n" id="cntF"><span data-t="count"></span><input id="rCount" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
-        </div>
-        <p class="err" id="err" role="alert"></p>
-        <button class="btn btn--yellow" data-t="send"></button>
-      </form>
-      <div class="host">
-        <h2 data-t="hostTitle"></h2>
-        <p class="host__n"><span data-t="host1"></span><span data-t="host2"></span></p>
-        <p data-t="host3"></p>
-        <p><a class="lnk" id="call" data-t="contact"></a></p>
+  <section class="maroon reply">
+    <form class="wrap" id="rsvp" novalidate>
+      <h2 data-t="rsvpTitle"></h2>
+      <p data-t="rsvpLead"></p>
+      <fieldset class="opts">
+        <legend class="sr" data-t="rsvpTitle"></legend>
+        <label><input type="radio" name="a" value="yes" checked><span data-t="yes"></span></label>
+        <label><input type="radio" name="a" value="fam"><span data-t="fam"></span></label>
+        <label><input type="radio" name="a" value="no"><span data-t="no"></span></label>
+      </fieldset>
+      <div class="flds">
+        <label class="fld"><span data-t="name"></span><input id="rName" autocomplete="name" maxlength="80"></label>
+        <label class="fld fld--n" id="cntF"><span data-t="count"></span><input id="rCount" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
       </div>
+      <p class="err" id="err" role="alert"></p>
+      <button class="btn btn--gold" data-t="send"></button>
+    </form>
+  </section>
+
+  <section class="ivory host">
+    <div class="wrap">
+      <h2 data-t="hostTitle"></h2>
+      <p class="host__n"><span data-t="host1"></span><span data-t="host2"></span></p>
+      <p data-t="host3"></p>
+      <p class="acts"><a class="btn btn--maroon" id="call" data-t="contact"></a></p>
+      <p class="eager" data-t="eager"></p>
     </div>
-    <p class="eager" data-t="eager"></p>
+    <img class="fl fl--l" src="assets/art/flowers.webp" loading="lazy" alt=""><img class="fl fl--r" src="assets/art/flowers.webp" loading="lazy" alt="">
   </section>
 </main>
 
-<script src="js/content.js"></script>
-<script src="js/invite-codec.js"></script>
-<script src="js/app.js"></script>
+<script src="js/content.js?v=2"></script>
+<script src="js/invite-codec.js?v=2"></script>
+<script src="js/app.js?v=2"></script>
 </body>
 </html>

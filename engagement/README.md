@@ -16,8 +16,11 @@ The Excel is read inside the browser and is never uploaded. A link holds the gue
 
 ## Editing
 - All wording: `js/content.js`. To pin the exact venue, paste its Google Maps share link into `mapUrl`.
-- If the date, time or place changes, also update `index.html` (link preview), `assets/engagement.ics`, `assets/share.jpg`, the calendar dates in `js/app.js` and the WhatsApp message in `js/admin.js`.
+- If the date, time or place changes, also update `index.html` (link preview), `assets/engagement.ics`, `assets/card.jpg`, the calendar dates in `js/app.js` and the WhatsApp message in `js/admin.js`.
 - If the site address changes, update `og:image` in `index.html`.
 
 ## Hosting
 Served from the `engagement` folder of this repository at https://harshpankhaniya12.github.io/harsh-jhanvi-wedding/engagement/
+
+## Artwork
+`assets/art/` is cut from the family's printed cards. The toran, mandala and arch are drawn in code (`js/app.js`, `index.html`).
