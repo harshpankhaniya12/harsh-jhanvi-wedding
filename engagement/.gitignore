@@ -1,0 +1,5 @@
+# guest lists hold mobile numbers: never publish them
+*.xlsx
+*.xls
+*.csv
+.DS_Store

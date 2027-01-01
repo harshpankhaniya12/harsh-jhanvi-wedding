@@ -1,0 +1,13 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Niharika Priyanshu//Engagement//EN
+BEGIN:VEVENT
+UID:niharika-priyanshu-20270126
+DTSTAMP:20270101T000000Z
+DTSTART:20270126T043000Z
+DTEND:20270126T073000Z
+SUMMARY:Niharika & Priyanshu · Engagement
+DESCRIPTION:Ring ceremony 10:00 AM\, lunch 12:00 noon
+LOCATION:Shri Sorathiya Prajapati Vikas Mandal\, NH-08\, beside Bajrangdas Ashram\, Thakkarbapanagar\, Ahmedabad 382350
+END:VEVENT
+END:VCALENDAR

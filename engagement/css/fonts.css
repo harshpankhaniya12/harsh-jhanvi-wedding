@@ -1,0 +1,3 @@
+@font-face{font-family:"Anek Gujarati";font-weight:100 800;font-display:swap;src:url(../assets/fonts/anek-gujarati-gujarati-wght-normal.woff2) format("woff2");unicode-range:U+964-965,U+A80-AFF,U+200B-200D,U+20B9,U+25CC}
+@font-face{font-family:"Anek Gujarati";font-weight:100 800;font-display:swap;src:url(../assets/fonts/anek-gujarati-latin-wght-normal.woff2) format("woff2");unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-201E,U+2022,U+2026}
+@font-face{font-family:"Shrikhand Latin";font-display:swap;src:url(../assets/fonts/shrikhand-latin-400-normal.woff2) format("woff2");font-weight:100 900;unicode-range:U+20-7E,U+A0-FF,U+2013-2014,U+2018-201E,U+2026}

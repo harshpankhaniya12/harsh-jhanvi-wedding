@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="gu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>નિહારિકા અને પ્રિયાંશુ · શુભ સગાઈ · ૨૬ જાન્યુઆરી ૨૦૨૭</title>
+  <meta name="description" content="મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭, સવારે ૧૦:૦૦ કલાકે, અમદાવાદ. આપને ભાવભર્યું આમંત્રણ છે.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#8f0d2b">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="નિહારિકા અને પ્રિયાંશુ · શુભ સગાઈ">
+  <meta property="og:description" content="મંગળવાર, ૨૬ જાન્યુઆરી ૨૦૨૭, સવારે ૧૦:૦૦ કલાકે, અમદાવાદ">
+  <meta property="og:image" content="https://harshpankhaniya12.github.io/harsh-jhanvi-wedding/engagement/assets/share.jpg">
+  <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/anek-gujarati-gujarati-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="tied">
+
+<div class="lang" role="group" aria-label="Language">
+  <button type="button" data-lang="gu" lang="gu">ગુજરાતી</button><button type="button" data-lang="en" lang="en">English</button>
+</div>
+
+<!-- The tied cloth: opens when the guest unties the knot -->
+<div class="tie" id="tie">
+  <div class="tie__pleats" aria-hidden="true"></div>
+  <div class="tie__top">
+    <p class="tie__inv" data-t="inv1"></p>
+    <p class="tie__name" id="tieName"></p>
+    <p class="tie__for" id="tieFor" data-t="introFor"></p>
+  </div>
+  <button class="tie__knot" id="untie" type="button" aria-describedby="untieHint">
+    <svg viewBox="35 45 230 245" id="knot" aria-hidden="true"></svg>
+    <span class="tie__btn" data-t="open"></span>
+  </button>
+  <p class="tie__hint" id="untieHint" data-t="openHint"></p>
+</div>
+
+<main id="main">
+  <section class="hero" id="hero">
+    <canvas id="cloth" aria-hidden="true"></canvas>
+    <div class="hero__in">
+      <p class="hero__inv"><span data-t="inv1"></span><span data-t="inv2"></span></p>
+      <div class="hero__rings" id="rings" aria-hidden="true"></div>
+      <h1 class="hero__names">
+        <span class="nm" id="nmB" data-t="bride"></span>
+        <span class="hero__with" data-t="with"></span>
+        <span class="nm" id="nmG" data-t="groom"></span>
+      </h1>
+      <p class="hero__occ" data-t="occasion"></p>
+      <p class="hero__date"><span data-t="heroDate"></span><span data-t="heroPlace"></span></p>
+    </div>
+  </section>
+
+  <section class="letter">
+    <div class="band band--red" aria-hidden="true"></div>
+    <div class="wrap">
+      <h2 class="letter__greet" id="greet"></h2>
+      <p class="letter__personal" id="personal"></p>
+      <p data-t="letter1"></p>
+      <div class="pair">
+        <div class="pair__one">
+          <p data-t="brideLead"></p>
+          <h3 data-t="brideFull"></h3>
+          <p class="pair__of" data-t="brideOf"></p>
+        </div>
+        <p class="pair__join" data-t="join"></p>
+        <div class="pair__one">
+          <h3 data-t="groomFull"></h3>
+          <p class="pair__of" data-t="groomOf"></p>
+          <p data-t="fixed"></p>
+        </div>
+      </div>
+      <p data-t="letter2"></p>
+    </div>
+  </section>
+
+  <section class="day">
+    <div class="band" aria-hidden="true"></div>
+    <div class="wrap day__grid">
+      <div class="day__date">
+        <div class="day__num"><canvas id="dayCanvas" aria-hidden="true"></canvas><span class="nm" id="dayNum" data-t="dayNum"></span></div>
+        <p class="day__month" data-t="dayMonth"></p>
+        <p class="day__week" data-t="weekday"></p>
+      </div>
+      <div class="day__plan">
+        <h2 data-t="dayTitle"></h2>
+        <dl>
+          <div><dt data-t="t1"></dt><dd data-t="e1"></dd></div>
+          <div><dt data-t="t2"></dt><dd data-t="e2"></dd></div>
+        </dl>
+        <p class="day__left" id="left"></p>
+        <p class="acts"><a class="btn btn--yellow" id="gcal" target="_blank" rel="noopener" data-t="cal"></a><a class="lnk" href="assets/engagement.ics" data-t="ics"></a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="place">
+    <div class="wrap place__grid">
+      <div>
+        <h2 data-t="placeTitle"></h2>
+        <p class="place__name" data-t="venue"></p>
+        <address data-t="address"></address>
+        <p class="acts"><a class="btn btn--red" id="dir" target="_blank" rel="noopener" data-t="directions"></a><button class="lnk" id="copy" type="button" data-t="copy"></button></p>
+        <p class="sr" id="copyMsg" role="status"></p>
+      </div>
+      <div class="place__map"><iframe id="map" title="Google Maps" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+    </div>
+  </section>
+
+  <section class="reply">
+    <div class="band band--yellow" aria-hidden="true"></div>
+    <div class="wrap reply__grid">
+      <form id="rsvp" novalidate>
+        <h2 data-t="rsvpTitle"></h2>
+        <p data-t="rsvpLead"></p>
+        <fieldset class="opts">
+          <legend class="sr" data-t="rsvpTitle"></legend>
+          <label><input type="radio" name="a" value="yes" checked><span data-t="yes"></span></label>
+          <label><input type="radio" name="a" value="fam"><span data-t="fam"></span></label>
+          <label><input type="radio" name="a" value="no"><span data-t="no"></span></label>
+        </fieldset>
+        <div class="flds">
+          <label class="fld"><span data-t="name"></span><input id="rName" autocomplete="name" maxlength="80"></label>
+          <label class="fld fld--n" id="cntF"><span data-t="count"></span><input id="rCount" type="number" min="1" max="30" value="1" inputmode="numeric"></label>
+        </div>
+        <p class="err" id="err" role="alert"></p>
+        <button class="btn btn--yellow" data-t="send"></button>
+      </form>
+      <div class="host">
+        <h2 data-t="hostTitle"></h2>
+        <p class="host__n"><span data-t="host1"></span><span data-t="host2"></span></p>
+        <p data-t="host3"></p>
+        <p><a class="lnk" id="call" data-t="contact"></a></p>
+      </div>
+    </div>
+    <p class="eager" data-t="eager"></p>
+  </section>
+</main>
+
+<script src="js/content.js"></script>
+<script src="js/invite-codec.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
